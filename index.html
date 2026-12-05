@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post-Blockade IgE Recall — Preliminary Phase 1 Proposal (HLTH-20149)</title>
+<title>Post-Blockade IgE Recall — Bounded Feasibility &amp; Assay Plan (HLTH-20149)</title>
 <style>
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #f7f5f0; margin: 0; }
   main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
@@ -21,33 +21,40 @@
 </head>
 <body>
 <main>
-  <h1>Post-Blockade IgE Recall — Preliminary Phase 1 Proposal</h1>
-  <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; Faculty-mentor draft, December 2026 &middot; Last updated: 2026-12-05</p>
+  <h1>Post-Blockade IgE Recall — Bounded Feasibility &amp; Assay Plan</h1>
+  <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; Faculty-review draft v4, December 2026 &middot; Last updated: 2026-12-05 (v4)</p>
 
   <p><a class="btn" href="proposal.pdf">Read the full proposal (PDF)</a>
   <a class="btn secondary" href="https://github.com/Okidoki9903/unsolved-science/pull/4007">Full project record — PR #4007</a></p>
 
   <div class="card">
     <h2 style="margin-top:0">What this asks, in plain language</h2>
-    <p>After a temporary IL-4Rα blockade (a dupilumab-type drug) is used during an allergen recall, does allergen-specific IgE stay lower once the drug is fully washed out — or does it rebound?</p>
-    <p>The work is done in a dish, on donated blood cells from adults with milk or egg allergy. No one receives an experimental product, undergoes a food challenge, or changes any medication.</p>
+    <p>After a temporary IL-4R&alpha; blockade (a dupilumab-type drug) is used during an allergen recall, does allergen-specific IgE stay lower once the drug is fully washed out — or does it rebound?</p>
+    <p>The work is done in a dish, on donated blood cells from adults with allergy. No one receives an experimental product, undergoes a food challenge, or changes any medication.</p>
+    <p><strong>What is new in v4:</strong> Phase 1 is now split into three bounded gates — <strong>Gate A</strong> (prove the IgE test works in culture fluid, not just in blood serum), <strong>Gate B</strong> (prove the allergen reliably triggers IgE in the dish), and <strong>Gate C</strong> (prove the drug is really gone before the second recall). The plan also pulls back several claims v3 made too strongly: timing patterns in IgE are now treated as descriptive clues only, not proof of which cells made the IgE; if signaling stays low after washout, the mechanism is openly unresolved and that result goes in a separate exploratory branch, not in the clean comparison; and the IgG1/IgG4 readouts are reported on their own, with no claim they mirror the mouse IgG2c result.</p>
+    <p>Phase 1 is still anchored to a single high-prevalence, reagent-rich <strong>model allergen</strong> — house dust mite Der p 1, birch pollen Bet v 1, or peanut Ara h 2, whichever the host lab can do fastest — instead of milk or egg. The platform is framed across IgE-mediated allergic diseases (asthma, atopic dermatitis, allergic rhinitis, food allergy) as a broadly applicable tool for testing whether a type-2 biologic's effect lasts after the drug is gone.</p>
+    <p><strong>Milk and egg remain the proof case.</strong> HLTH-20149 is still a milk + egg project, and a model-allergen result alone does not prove anything about milk or egg — the milk/egg proof case still has to be run in milk/egg donors.</p>
   </div>
 
   <h2>Phase 1 — the only phase this proposal asks a mentor to approve</h2>
-  <p>Just proving the assay works: 5–6 adult donors, one food at a time (cow's milk, Bos d 8/9, or hen's egg, Gal d 1), with strict gates before anything else happens. A result only counts if matched-allergen IgE is at least 2-fold above both unstimulated and irrelevant-allergen controls, above the assay's quantitation floor after subtracting Day 0 carryover, with duplicate CV ≤20% and viable cell recovery ≥50%. If fewer than half of qualified donors pass after one optimization cycle, the project halts — no cherry-picking responders.</p>
+  <p>Just proving the assay works: 5–6 adult donors, one model allergen, with strict gates before anything else happens. A result only counts if matched-allergen IgE is at least 2-fold above both unstimulated and irrelevant-allergen controls, above the assay's quantitation floor after subtracting Day 0 carryover, with duplicate CV &le;20% and viable cell recovery &ge;50%. Phase 1 reports exact pass counts (for example, at least 3 of 5 or 3 of 6 donors passing Gates B–C). If fewer than half of qualified donors pass after one optimization cycle, the project halts — no cherry-picking responders.</p>
+  <p>Two safeguards are new in v4. First, a <strong>concurrent no-restimulation control</strong>: for the key C and D histories, a matched culture is continued without adding allergen at Recall 2, so newly triggered IgE can be separated from IgE that was still being secreted from the first recall. Without that control, results may only be called "post-washout IgE output" — never "post-washout recall." Second, <strong>feeder cells are a separate variant</strong>: if thawed Day-0 cells are added to rescue a failing culture, that is a different assay needing its own qualification — it cannot prove anything about B-cell memory on its own, because the added cells bring fresh B cells with them.</p>
 
   <h2>Phase 2 — only if Phase 1 passes</h2>
   <p>Four paired conditions per donor (untreated / continuous blockade / blockade-then-washout-then-recall / sham washout) in 10–12 assay-qualified donors. Explicitly exploratory: its sample size is meant to determine whether the effect warrants a confirmatory study.</p>
+  <p>The primary comparison is C vs. D allergen-triggered IgE above the matched no-restimulation continuation, in donors whose washout signaling has recovered. Washout is verified in tiers, and if signaling stays suppressed after the drug is undetectable, that result is analyzed separately as an unresolved persistence branch — not counted as a clean blockade-free recall.</p>
 
   <h2>What it does not claim</h2>
   <ul>
     <li>No cure, clinical remission, or tolerance claim.</li>
-    <li>A positive or negative result in blood cells does not establish clinical remission, and does not establish elimination of tissue- or bone-marrow-resident plasma cells.</li>
-    <li>Reduced total IgE in culture is not, by itself, proof that memory B cells were reprogrammed. The proposal locks a three-claim hierarchy: (1) primary — persistent suppression of <em>total</em> IgE output; (2) secondary/exploratory — suppression per surviving relevant B cell; (3) lineage/fate alteration — a downstream hypothesis Phase 2 alone cannot establish.</li>
+    <li>A positive or negative result in blood cells does not establish clinical remission, and it does not establish elimination of tissue- or bone-marrow-resident plasma cells.</li>
+    <li>Reduced total IgE in culture is not, by itself, proof that memory B cells were reprogrammed. The proposal locks a three-tier hierarchy: (1) primary — paired C-vs-D allergen-elicited IgE above the matched no-restimulation continuation, in donors passing Gate C; (2) secondary — cell viability and recovery, exploratory sIgG1/sIgG4 concentrations and ratios reported separately, IFN-&gamma; context, and separate reporting of any persistent-signaling branch; (3) exploratory — IgE output normalized to recovered B cells. Lineage/fate alteration is a downstream hypothesis Phase 2 alone cannot establish.</li>
+    <li>Timing patterns in IgE are descriptive only — they cannot prove which cells made the IgE or that a class switch happened.</li>
+    <li>IgG1/IgG4 results do not mirror the mouse IgG2c redirection, and no human-equivalence claim is made.</li>
   </ul>
 
   <h2>The key risk, stated in the proposal</h2>
-  <p>Bruton et al. 2021 (PMID 33338539) showed IL-4Rα blockade aborted on-drug IgE production in human peanut-allergic blood cells — but pathogenic Th2A cells expanded and kept their phenotype, and post-washout human serial recall was never tested (durability was shown only in mice). Surviving Th2A cells are a real rebound risk. Bruton et al. 2026 (PMID 41481696) showed an 8-day human recall abolished the type-2 memory B-cell phenotype, with sustained redirection shown only in mice. Phase 1 anchors its initial culture window on that 8-day recall platform, adapted to purified milk/egg allergen without artificial IL-4/anti-CD40 overdrive.</p>
+  <p>An older human study found IL-4 plus anti-CD40 raised total IgE markedly while allergen-specific IgE did not follow — allergen-specific output in culture can be dominated by pre-existing committed secretors rather than newly recruited memory cells. That is exactly what Gates A–B are designed to rule out before any blockade contrast is tested. Bruton et al. 2026 (PMID 41481696) showed IL-4/IL-13 blockade during recall diminished the type-2 memory B-cell phenotype in mice and humans, with durable redirection shown only in mice — the human post-washout question is still untested, and the novelty claim here is provisional pending full-text and supplement verification.</p>
 
   <h2>Links</h2>
   <ul>
@@ -58,7 +65,7 @@
   </ul>
 
   <footer>
-    <p>This page always shows the latest iteration. Whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch — the URLs do not change.</p>
+    <p>This page always shows the latest iteration. Whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch — the URLs do not change. v4 (2026-12-05) replaces v3; the earlier versions are preserved in the repository history and in PR #4007.</p>
   </footer>
 </main>
 </body>
