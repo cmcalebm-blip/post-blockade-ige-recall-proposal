@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Start with the one-page biochemistry student topic proposal. The full v5 literature-update proposal is optional background, and a germinal-center IL-4 question is a separate discussion note. HLTH-20149.">
+<meta name="description" content="Start with the one-page biochemistry student topic proposal. The full v5 literature-update proposal is optional background, and a germinal-center IL-4 question is a separate discussion note. Background, pathway, glossary and FAQ tabs explain the science in plain language. HLTH-20149.">
 <title>Can IgE Output Change After Temporary IL-4 Receptor Blockade? — Student Topic First (HLTH-20149)</title>
 <style>
   :root {
@@ -50,6 +50,7 @@
   .card h2, .card h3 { margin-top: 0; }
   .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: .9rem 1.1rem; margin: 1.1rem 0; }
   .callout.warn { border-left-color: var(--gold); background: #faf3df; }
+  .callout.bad { border-left-color: var(--bad); background: #fbeeee; }
   .btn { display: inline-block; background: var(--ink); color: #fff; padding: .7rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin: .25rem .5rem .25rem 0; }
   .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--ink); }
   .btn:hover { opacity: .88; }
@@ -76,6 +77,20 @@
   .timeline li.skipped::before { background: #b9b4a6; box-shadow: 0 0 0 1px #b9b4a6; }
   .timeline strong { display: block; }
   footer { color: var(--muted); font-size: .88rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  /* Pathway diagram */
+  .pathway { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 1.2rem 0; }
+  .path-step { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; padding: .7rem 1.1rem; text-align: center; max-width: 560px; width: 100%; }
+  .path-step.blocked { border-color: var(--bad); background: #fbeeee; }
+  .path-step.result { border-color: var(--good); background: #eef7f0; }
+  .path-step strong { display: block; font-size: 1rem; }
+  .path-step span { font-size: .92rem; color: var(--muted); }
+  .path-arrow { font-size: 1.4rem; color: var(--accent); line-height: 1.2; padding: .1rem 0; }
+  .path-arrow.block { color: var(--bad); }
+  dl.glossary dt { font-weight: 700; margin-top: .9rem; }
+  dl.glossary dd { margin: .15rem 0 0 .2rem; }
+  details.faq { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; margin: .8rem 0; }
+  details.faq summary { font-weight: 700; cursor: pointer; }
+  details.faq summary:hover { color: var(--accent); }
   @media print {
     nav.tabs { display: none; }
     section.panel { display: block !important; page-break-before: always; }
@@ -90,7 +105,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>Can IgE Output Change After Temporary IL-4 Receptor Blockade?</h1>
-    <p class="lede">A one-page biochemistry student topic proposal — start here. The full technical proposal is optional background, and one discussion question is kept separate.</p>
+    <p class="lede">A one-page biochemistry student topic proposal — start here. The full technical proposal is optional background, and one discussion question is kept separate. Background, pathway, glossary and FAQ tabs explain the science in plain language for anyone reading the proposal cold.</p>
     <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; v5 literature update, December 5, 2026 &middot; PR #4007, Revision 30</p>
     <div class="badges" aria-label="Document status">
       <span class="badge first">Start here: student topic</span>
@@ -105,10 +120,17 @@
 <nav class="tabs" aria-label="Sections">
   <div class="wrap" role="tablist" aria-label="Proposal sections">
     <button role="tab" id="tab-student" aria-controls="student" aria-selected="true" data-tab="student">Student Topic</button>
-    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="false" tabindex="-1" data-tab="overview">Overview</button>
     <button role="tab" id="tab-proposal" aria-controls="proposal" aria-selected="false" tabindex="-1" data-tab="proposal">Full Proposal</button>
-    <button role="tab" id="tab-discussion" aria-controls="discussion" aria-selected="false" tabindex="-1" data-tab="discussion">Discussion Question</button>
+    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="false" tabindex="-1" data-tab="overview">Overview</button>
+    <button role="tab" id="tab-background" aria-controls="background" aria-selected="false" tabindex="-1" data-tab="background">Background</button>
+    <button role="tab" id="tab-pathway" aria-controls="pathway" aria-selected="false" tabindex="-1" data-tab="pathway">The Pathway</button>
+    <button role="tab" id="tab-science" aria-controls="science" aria-selected="false" tabindex="-1" data-tab="science">The Science</button>
+    <button role="tab" id="tab-experiment" aria-controls="experiment" aria-selected="false" tabindex="-1" data-tab="experiment">The Experiment</button>
+    <button role="tab" id="tab-limits" aria-controls="limits" aria-selected="false" tabindex="-1" data-tab="limits">What This Is Not</button>
+    <button role="tab" id="tab-glossary" aria-controls="glossary" aria-selected="false" tabindex="-1" data-tab="glossary">Glossary</button>
+    <button role="tab" id="tab-faq" aria-controls="faq" aria-selected="false" tabindex="-1" data-tab="faq">FAQ</button>
     <button role="tab" id="tab-sources" aria-controls="sources" aria-selected="false" tabindex="-1" data-tab="sources">Sources</button>
+    <button role="tab" id="tab-discussion" aria-controls="discussion" aria-selected="false" tabindex="-1" data-tab="discussion">Discussion Question</button>
     <button role="tab" id="tab-progress" aria-controls="progress" aria-selected="false" tabindex="-1" data-tab="progress">Progress</button>
     <button role="tab" id="tab-links" aria-controls="links" aria-selected="false" tabindex="-1" data-tab="links">Links</button>
   </div>
@@ -148,9 +170,39 @@
       <iframe class="pdf-frame" src="student-topic-proposal.pdf" title="Student topic proposal PDF"></iframe>
       <p>Your browser cannot display the embedded PDF. <a href="student-topic-proposal.pdf">Download student-topic-proposal.pdf</a> to read it.</p>
     </object>
+
+    <h3>New to this page? Read in this order</h3>
+    <ol>
+      <li><strong>This tab</strong> — the one-page student proposal. That is the whole ask.</li>
+      <li><a href="#background" data-goto="background">Background</a> — what IgE is, in plain language.</li>
+      <li><a href="#pathway" data-goto="pathway">The Pathway</a> — the IL-4R&alpha; &rarr; pSTAT6 &rarr; IgE chain, with a diagram.</li>
+      <li><a href="#overview" data-goto="overview">Overview</a> — the 60-second version of the faculty proposal.</li>
+      <li><a href="#proposal" data-goto="proposal">Full Proposal</a> — only if the idea interests you.</li>
+    </ol>
   </section>
 
-  <!-- 2. OVERVIEW — 60-SECOND VERSION -->
+  <!-- 2. FULL PROPOSAL — OPTIONAL BACKGROUND -->
+  <section class="panel" id="proposal" role="tabpanel" aria-labelledby="tab-proposal" tabindex="0">
+    <h2>Full proposal — v5 literature update (December 5, 2026)</h2>
+    <p><strong>Optional background.</strong> The technical appendix for biochemistry faculty — read it only if the student topic interests you. The PDF below is the complete document; download it if the embedded viewer does not load in your browser.</p>
+    <p><a class="btn" href="proposal.pdf" download>Download proposal.pdf (v5 literature update)</a>
+    <a class="btn secondary" href="proposal.pdf" target="_blank" rel="noopener">Open in a new tab</a></p>
+    <object class="pdf-frame" data="proposal.pdf" type="application/pdf" aria-label="Full proposal PDF, version 5 literature update">
+      <iframe class="pdf-frame" src="proposal.pdf" title="Full proposal PDF, version 5 literature update"></iframe>
+      <p>Your browser cannot display the embedded PDF. <a href="proposal.pdf">Download proposal.pdf (v5 literature update)</a> to read it.</p>
+    </object>
+    <p class="small">Stable link — this file is updated in place whenever a new iteration is filed, so the URL never changes: <code>proposal.pdf</code></p>
+
+    <h3>What the literature update changed (Rev 30)</h3>
+    <ul>
+      <li>Two 2026 citations added, for <strong>five references total</strong>: Hua et al. (dupilumab and food-specific IgE) and Chaudhary et al. (multiple routes to IgE memory).</li>
+      <li>The decision requested is reframed <strong>for class</strong>: feedback on the research question and conceptual design — <strong>not</strong> approval to collect specimens or begin experiments. The plan describes how a host lab <em>might</em> assess the question under separate supervision and approvals.</li>
+      <li>All v5 substance is retained unchanged: Stage 0 feasibility review, Phase 1 qualification, the five-row washout decision matrix, the refined cohort rule, the Phase 2 output-only endpoint with the optional restimulation-specific contrast, below-LLOQ bounded handling, and the two-layout specimen worksheet.</li>
+      <li><strong>Not v6, and the protocol stays at Revision 9</strong> — the literature update changes no protocol rule. The two new citations strengthen the measurement-to-claim boundaries only.</li>
+    </ul>
+  </section>
+
+  <!-- 3. OVERVIEW — 60-SECOND VERSION -->
   <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
     <h2>The question, in plain language</h2>
     <p>Allergy is driven in part by IgE antibodies. A drug that blocks the IL-4 receptor (IL-4R&alpha;, the dupilumab-type pathway) can quiet the type-2 immune signaling that supports IgE. The question here is about <strong>durability</strong>: if that blockade is only temporary, and the drug is then fully washed out of the culture, does allergen-specific IgE output stay different from cultures that were never blocked — or does it bounce straight back?</p>
@@ -208,28 +260,347 @@
     <p class="small">60-second version: the question, the Stage 0 ask, and the limits above are the whole pitch. Everything else on this page is there to dive into if it interests you.</p>
   </section>
 
-  <!-- 3. FULL PROPOSAL — OPTIONAL BACKGROUND -->
-  <section class="panel" id="proposal" role="tabpanel" aria-labelledby="tab-proposal" tabindex="0">
-    <h2>Full proposal — v5 literature update (December 5, 2026)</h2>
-    <p><strong>Optional background.</strong> The technical appendix for biochemistry faculty — read it only if the student topic interests you. The PDF below is the complete document; download it if the embedded viewer does not load in your browser.</p>
-    <p><a class="btn" href="proposal.pdf" download>Download proposal.pdf (v5 literature update)</a>
-    <a class="btn secondary" href="proposal.pdf" target="_blank" rel="noopener">Open in a new tab</a></p>
-    <object class="pdf-frame" data="proposal.pdf" type="application/pdf" aria-label="Full proposal PDF, version 5 literature update">
-      <iframe class="pdf-frame" src="proposal.pdf" title="Full proposal PDF, version 5 literature update"></iframe>
-      <p>Your browser cannot display the embedded PDF. <a href="proposal.pdf">Download proposal.pdf (v5 literature update)</a> to read it.</p>
-    </object>
-    <p class="small">Stable link — this file is updated in place whenever a new iteration is filed, so the URL never changes: <code>proposal.pdf</code></p>
+  <!-- 4. BACKGROUND — IgE 101 -->
+  <section class="panel" id="background" role="tabpanel" aria-labelledby="tab-background" tabindex="0">
+    <h2>Background — IgE 101</h2>
+    <p class="small">Plain-language background for anyone reading the proposal cold. Nothing here is a new claim — it is the textbook context the proposal assumes.</p>
 
-    <h3>What the literature update changed (Rev 30)</h3>
+    <h3>What is an allergy?</h3>
+    <p>An allergy is the immune system treating a normally harmless substance — a food protein, pollen, dust mite — as a threat. The immune system remembers the substance and, on the next encounter, reacts fast and hard. In food allergy that reaction can range from hives and stomach pain to anaphylaxis, a whole-body reaction that can close the airway and drop blood pressure.</p>
+
+    <h3>What is IgE?</h3>
+    <p>IgE (immunoglobulin E) is a class of antibody — a Y-shaped protein made by B cells and the plasma cells they become. Most antibodies protect against infection. IgE&rsquo;s normal job is defense against parasites, but in allergy it is the antibody that carries the memory of the allergen. Key points:</p>
     <ul>
-      <li>Two 2026 citations added, for <strong>five references total</strong>: Hua et al. (dupilumab and food-specific IgE) and Chaudhary et al. (multiple routes to IgE memory).</li>
-      <li>The decision requested is reframed <strong>for class</strong>: feedback on the research question and conceptual design — <strong>not</strong> approval to collect specimens or begin experiments. The plan describes how a host lab <em>might</em> assess the question under separate supervision and approvals.</li>
-      <li>All v5 substance is retained unchanged: Stage 0 feasibility review, Phase 1 qualification, the five-row washout decision matrix, the refined cohort rule, the Phase 2 output-only endpoint with the optional restimulation-specific contrast, below-LLOQ bounded handling, and the two-layout specimen worksheet.</li>
-      <li><strong>Not v6, and the protocol stays at Revision 9</strong> — the literature update changes no protocol rule. The two new citations strengthen the measurement-to-claim boundaries only.</li>
+      <li><strong>Allergen-specific IgE (sIgE)</strong> is IgE whose binding site recognizes one particular allergen, such as a milk protein or a peanut protein. A blood test for sIgE measures how much of that specific IgE is circulating.</li>
+      <li><strong>IgE sits on mast cells and basophils.</strong> IgE binds a high-affinity receptor (Fc&epsilon;RI) on the surface of these cells, arming them. When the allergen returns, it cross-links the IgE on the cell surface, and the cell releases histamine and other mediators within minutes. That release is what produces symptoms.</li>
+      <li><strong>IgE is made after class switching.</strong> A B cell starts out making IgM and IgD. Under the influence of type-2 signals — above all IL-4 (and IL-13) acting through the IL-4 receptor — it can switch the antibody class it produces to IgE. This process is called class-switch recombination, and it is the step the proposal&rsquo;s pathway is about.</li>
+    </ul>
+
+    <h3>Why milk and egg?</h3>
+    <p>Milk and egg are among the most common food allergies in childhood. Many children outgrow them; a minority do not, and adult milk and egg allergy is the proof case for this project (HLTH-20149). The proposal does not start with milk and egg in the dish, though: Phase 1 is anchored to a single high-prevalence, reagent-rich <em>model</em> allergen (Der p 1, Bet v 1, or Ara h 2), and a model-allergen result would need separate validation before anyone claims anything about milk or egg.</p>
+
+    <h3>Why does IgE memory last so long?</h3>
+    <p>Two cell types carry the memory, and they are different:</p>
+    <ul>
+      <li><strong>Memory B cells (MBCs)</strong> are long-lived B cells that remember the allergen. On re-encounter they can rapidly become antibody-producing cells. Koenig et al. (R1) identified a type-2-polarized subset, MBC2, associated with allergen-specific IgE memory.</li>
+      <li><strong>Long-lived plasma cells</strong> live mainly in bone marrow (and other tissues) and continuously secrete antibody — including IgE — for months or years without needing to see the allergen again.</li>
+    </ul>
+    <p>That distinction is the whole reason the proposal is careful about what its readout can and cannot say: IgE measured in a blood-cell culture cannot tell you which of these two sources produced it, or what is happening in bone marrow or lymph nodes. See the <a href="#science" data-goto="science">Science</a> tab and the <a href="#limits" data-goto="limits">What This Is Not</a> tab.</p>
+
+    <h3>Where do drugs like dupilumab fit?</h3>
+    <p>Dupilumab is a monoclonal antibody that blocks IL-4R&alpha;, the shared receptor chain for IL-4 and IL-13. Blocking it quiets the type-2 signaling that supports IgE production. It is used for atopic dermatitis, asthma, and related type-2 conditions — <strong>not</strong> as an established food-allergy treatment. While it is being taken, food-specific IgE typically falls. Hua et al. (R4) showed that fall does not mean the person can now safely eat the food: in 129 children, sIgE fell 49–89% depending on the food, yet food challenges during or after treatment did not improve. That is the sharpest published illustration of the proposal&rsquo;s central guardrail: <strong>an IgE drop is not tolerance.</strong></p>
+
+    <div class="callout">
+      <strong>The unanswered question.</strong> We know blockade quiets IgE signaling while the drug is present. We do not know whether anything stays different after the drug is fully gone. That durability question — asked in a dish, with washout checks, and no one receiving anything — is what this proposal is built to probe.
+    </div>
+  </section>
+
+  <!-- 5. THE PATHWAY -->
+  <section class="panel" id="pathway" role="tabpanel" aria-labelledby="tab-pathway" tabindex="0">
+    <h2>The pathway — IL-4R&alpha; &rarr; pSTAT6 &rarr; IgE</h2>
+    <p>The whole proposal is a question about one biochemical chain. Here it is, step by step.</p>
+
+    <div class="pathway" role="img" aria-label="Pathway diagram: allergen is presented to a B cell; IL-4 binds the IL-4 receptor alpha chain; the receptor activates JAK kinases, which phosphorylate STAT6; phosphorylated STAT6 moves to the nucleus and switches on genes for class switching to IgE; plasma cells release IgE, which arms mast cells. Dupilumab blocks the IL-4 receptor and interrupts the chain.">
+      <div class="path-step"><strong>1. Allergen meets a B cell</strong><span>A B cell whose receptor recognizes the allergen (milk, egg, peanut, dust mite) is activated.</span></div>
+      <div class="path-arrow" aria-hidden="true">&darr;</div>
+      <div class="path-step"><strong>2. IL-4 binds IL-4R&alpha;</strong><span>Interleukin-4 binds the IL-4 receptor alpha chain on the B cell. IL-13 can signal through the same chain.</span></div>
+      <div class="path-arrow" aria-hidden="true">&darr;</div>
+      <div class="path-step"><strong>3. JAK kinases switch on</strong><span>The receptor&rsquo;s associated Janus kinases (JAKs) activate.</span></div>
+      <div class="path-arrow" aria-hidden="true">&darr;</div>
+      <div class="path-step"><strong>4. STAT6 is phosphorylated &rarr; pSTAT6</strong><span>JAKs add a phosphate to STAT6. Phosphorylated STAT6 (pSTAT6) pairs up and moves into the nucleus.</span></div>
+      <div class="path-arrow" aria-hidden="true">&darr;</div>
+      <div class="path-step"><strong>5. Genes switch on — class switching to IgE</strong><span>pSTAT6 drives the gene program for type-2 responses, including class-switch recombination: the B cell switches to producing IgE.</span></div>
+      <div class="path-arrow" aria-hidden="true">&darr;</div>
+      <div class="path-step result"><strong>6. IgE is released and arms mast cells</strong><span>Plasma cells secrete IgE, which binds Fc&epsilon;RI on mast cells and basophils. On the next exposure, allergen cross-links that IgE and the cells release histamine and other mediators.</span></div>
+      <div class="path-arrow block" aria-hidden="true">&darr;</div>
+      <div class="path-step blocked"><strong>Where dupilumab acts</strong><span>Dupilumab blocks IL-4R&alpha; at step 2. No receptor signal &rarr; no pSTAT6 &rarr; the IgE program quiets — <em>while the drug is present</em>. The proposal asks what happens after the drug is washed out.</span></div>
+    </div>
+
+    <h3>Two distinctions the proposal is built on</h3>
+    <div class="two-col">
+      <div class="card">
+        <h3>pSTAT6 recovery: what it proves and what it does not</h3>
+        <p><strong>Proves:</strong> at the measured IL-4 dose, the cells can signal through IL-4R&alpha; again — the signaling readout has returned toward the sham-treated level.</p>
+        <p><strong>Does not prove:</strong> that all blocker is gone. A small amount of residual drug could still occupy receptors without showing up in a coarse signaling readout, and the readout says nothing about other pathways. That is why the proposal requires <em>both</em> occupancy below detection <em>and</em> pSTAT6 recovery before any post-washout reading is allowed — and calls anything else indeterminate.</p>
+      </div>
+      <div class="card">
+        <h3>An IgE difference: what it proves and what it does not</h3>
+        <p><strong>Proves:</strong> that IgE output in that culture, over that observation window, differed between previously blocked and sham-treated cultures.</p>
+        <p><strong>Does not prove:</strong> which cells made the IgE (memory B cells, plasma cells, or newly switched B cells), whether any cell was permanently reprogrammed, or whether the person the cells came from could tolerate the food. Chaudhary et al. (R5) review multiple overlapping routes to IgE memory — which is exactly why the proposal refuses to infer a single cellular source from culture IgE alone.</p>
+      </div>
+    </div>
+
+    <h3>Why two readouts, not one?</h3>
+    <p>Occupancy asks &ldquo;is the drug still sitting on the receptor?&rdquo; pSTAT6 asks &ldquo;can the receptor signal again?&rdquo; Either one alone can mislead: a receptor can be occupied but still signal weakly, or be free but desensitized. The proposal&rsquo;s washout rule therefore demands both, at a prespecified decision time, qualified against sham-washed, acutely blocked-and-washed controls. See the washout matrix in the <a href="#overview" data-goto="overview">Overview</a> tab.</p>
+  </section>
+
+  <!-- 6. THE SCIENCE -->
+  <section class="panel" id="science" role="tabpanel" aria-labelledby="tab-science" tabindex="0">
+    <h2>The science — what the literature actually says</h2>
+    <p class="small">Each finding below is tied to one of the six references. What each one supports — and what it does not — is stated explicitly.</p>
+
+    <h3>Type-2 memory B cells hold IgE memory (Koenig et al., R1)</h3>
+    <p>Koenig et al. (2024) identified type-2-polarized memory B cells — MBC2 — associated with allergen-specific IgE memory. In plain terms: among the memory B cells circulating in allergic people, a distinct subset is polarized toward type-2 responses and tracks with the IgE memory of the allergen. This is the biological premise of the proposal: there is a cellular population whose behavior could, in principle, change after temporary IL-4R&alpha; blockade — and a culture assay is one way to ask whether its IgE output does.</p>
+    <p><strong>What it does not show:</strong> that blocking IL-4R&alpha; changes MBC2 behavior durably, or that a culture readout reflects what happens in the body.</p>
+
+    <h3>IgE-fated memory B cells stay plastic (Bruton et al., R2)</h3>
+    <p>Bruton et al. (2026) reported that IgE-fated memory B cell responses retain functional plasticity: when IL-4/IL-13 signaling was absent during allergen recall, the type-2 memory B-cell phenotype diminished in mice and humans. In mice, sustained diversion toward an IFN-&gamma;-dependent IgG2c fate was demonstrated. In plain terms: the cells are not locked in — removing the type-2 signal during recall changes what they do.</p>
+    <p><strong>What it does not show:</strong> durable fate diversion in humans (the IgG2c result is mouse-only, and human IgG4 must not be equated with mouse IgG2c), and it does not test what happens after a washout period. The human post-washout question is still untested — which is why the proposal exists.</p>
+
+    <h3>Plasma cells vs. memory cells — why the source of IgE matters</h3>
+    <p>IgE in a culture could come from several places: long-lived plasma cells already secreting IgE, memory B cells that differentiate into antibody producers during the culture, or B cells that newly class-switch to IgE. The proposal&rsquo;s readout — IgE accumulating in the culture medium — cannot distinguish these. That is not a flaw the proposal hides; it is a stated boundary. Kinetics, isotypes, phenotypes, and qualified ELISpot readouts are descriptive only and do not resolve precursor identity. A persistent difference in IgE output is specific to the tested culture and observation window — nothing more.</p>
+
+    <h3>Germinal centers and the mouse finding (Villazala-Merino et al. — discussion-only)</h3>
+    <div class="callout warn">
+      <strong>Mouse-only, and not part of the proposal.</strong> The finding below is the subject of a separate discussion question (see the <a href="#discussion" data-goto="discussion">Discussion</a> tab). It is <strong>not</strong> one of the proposal&rsquo;s five references, it has <strong>not</strong> been added to the proposal core, and it is <strong>not</strong> a go/no-go criterion.
+    </div>
+    <p>Germinal centers are structures in lymph nodes where B cells refine their antibodies with help from T follicular helper (Tfh) cells. Villazala-Merino et al. (2026) found, in mouse models of airborne allergen exposure, that local IL-4 signaling inside germinal centers — IL-4-rich &ldquo;microniches&rdquo; supplied by Tfh cells — shaped lymph-node IgE recall: allergen-specific memory B cells followed a germinal-center-dependent pathway in lymph nodes and a different, germinal-center-independent pathway in lungs, and disrupting germinal-center re-entry, IL-4 signaling, or Tfh-derived IL-4 during recall markedly reduced allergen-specific IgE.</p>
+    <p><strong>Why it matters as a question:</strong> a standard PBMC culture has no lymph nodes, no germinal centers, and no Tfh IL-4 microniches. If the in-vivo IgE recall pathway depends on that architecture, a blood-cell culture may systematically under-represent it. That is a fair question to put to a professor — and an open one, because the work is mouse-only, used airborne allergens (not food), and does not show how much this pathway contributes to adult human food-allergen recall.</p>
+
+    <h3>The two 2026 additions in one paragraph</h3>
+    <p>Hua et al. (R4) is the real-world warning: IgE can fall dramatically on a type-2 blocker while clinical reactivity does not improve — so the proposal&rsquo;s endpoint is IgE output, never tolerance. Chaudhary et al. (R5) is the conceptual warning: IgE memory has multiple overlapping routes — so the proposal&rsquo;s readout is output, never lineage. Together they are the reason the proposal is written with such narrow claims.</p>
+  </section>
+
+  <!-- 7. THE EXPERIMENT EXPLAINED -->
+  <section class="panel" id="experiment" role="tabpanel" aria-labelledby="tab-experiment" tabindex="0">
+    <h2>The experiment explained — in plain language</h2>
+    <p>The proposal is staged: each stage must pass before the next is even attempted. Nothing is approved up front except a feasibility review.</p>
+
+    <h3>Stage 0 — can this even be done?</h3>
+    <p>A host lab reviews feasibility and locks the choices before anything is measured: which model allergen, which donor source, whether a human allergen-specific IgE calibrator exists, which readouts are the minimum, and whether the washout checks are practical. The deliverable is a feasibility memo and a signed worksheet — not data, not a go-ahead for experiments. Stage 0 is the only thing this document asks for.</p>
+
+    <h3>Phase 1 — prove the assay works (separate approval required)</h3>
+    <p>Before any blockade comparison, the measurement itself must be qualified in 5–6 characterized adult donors:</p>
+    <ul>
+      <li><strong>Can we measure allergen-specific IgE in culture at all?</strong> Anti-human-IgE capture with labeled purified allergen, with a human specific-IgE calibrator, reported as calibrator-equivalent concentration in native supernatant. No conversion to clinical units (kUA/L) without validated calibration.</li>
+      <li><strong>How low can we reliably read?</strong> The lower limit of quantification (LLOQ) must be determined empirically in culture matrix across independent runs. It is currently unmeasured. A sensitivity worksheet compares the measured LLOQ with the projected concentration from the cell arithmetic (N &times; q &times; t / (1,000 &times; V)).</li>
+      <li><strong>Is the donor signal real?</strong> Required: above the native-matrix LLOQ and at least twofold above quantifiable controls, plus a prespecified absolute excess based on assay error. At least 50% viable-cell recovery after accounting for withdrawals, with adequate absolute B-cell counts.</li>
+      <li><strong>Can we prove the drug is gone?</strong> The washout qualification: occupancy below qualified detection <em>and</em> pSTAT6 recovery versus sham, at the locked decision point. Any discordance, or an unevaluable readout, is indeterminate — and only a dual pass permits interpreting Phase 2 as post-washout.</li>
+      <li><strong>Do enough donors pass?</strong> Proceed with &ge;3 of 5 or &ge;4 of 6 donors passing both signal and recovery. 3 of 6 means revise; below 50% means stop. Every enrolled donor stays in the denominator, including insufficient-cells and assay failures. One documented optimization cycle is allowed; if the platform changes, it must be requalified on a fresh prospective cohort, without pooling results.</li>
+    </ul>
+    <p>Phase 1 also checks the things that could fool the assay: blanks, analytical range, dilution, carryover, capture capacity, and interference from total IgE, specific IgG, free allergen, residual blocker, and medium additives. Optional feeders and extended phenotyping are kept separate — a new platform requires requalification.</p>
+
+    <h3>Phase 2 — the paired comparison (separate approval required)</h3>
+    <p>Target: 10–12 assay-qualified paired donors. Four arms, equal original culture input, one common timeline:</p>
+    <table>
+      <thead><tr><th>Arm</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>First-stimulation reference, separately allocated — not time-matched to the later endpoint.</td></tr>
+        <tr><td><strong>B</strong></td><td>Continuous blockade to the matched final endpoint.</td></tr>
+        <tr><td><strong>C</strong></td><td>Transient blockade, qualified washout, then restimulation.</td></tr>
+        <tr><td><strong>D</strong></td><td>Sham handling, then restimulation.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Default endpoint — post-washout output, not newly elicited recall:</strong> per donor, C minus D in the change in IgE concentration from second-window entry to the fixed endpoint, from a dedicated endpoint culture with no intervening supernatant withdrawal, using matched entry samples. Serial sampling belongs in separately allocated descriptive cultures with volume and analyte accounting — it must not disturb the endpoint culture.</p>
+    <p><strong>Optional restimulation-specific contrast:</strong> only if the host selects it before enrollment — (C restimulated minus C not restimulated) minus (D restimulated minus D not restimulated), which requires no-restimulation sister cultures for C and D. If those controls do not fit, the output-only endpoint and language are retained.</p>
+    <p><strong>How numbers are handled:</strong> analytical repeats are averaged within each independent culture, then cultures within condition; one contrast per donor. Values below LLOQ are reported as bounds, never zero or LLOQ/2, and the bounds are propagated. A missing arm is not a below-LLOQ value. Every donor&rsquo;s disposition, paired differences, interval assumptions, and denominator are reported. Cell-normalized output is exploratory and must not conceal treatment-associated cell loss.</p>
+
+    <h3>The specimen worksheet</h3>
+    <p>The proposal includes a blank chronological worksheet, duplicated per donor and per design, to budget cells before anything is committed: specimen source, approved volume, starting viable cells, reserve, recovery assumptions, and every withdrawal recorded with cells left and the minimum needed next. The v4 illustrative figure — a 32-million-cell destructive subtotal requiring 64 million starting cells under a simple 50% recovery assumption — is context only, not a specimen requirement. If the required design does not close on the available cells, exploratory endpoints are cut or the approved specimen source is reassessed.</p>
+
+    <div class="callout">
+      <strong>What kills the idea, honestly.</strong> No suitable IgE standard exists; the LLOQ cannot be made low enough to see the signal; the washout cannot be qualified; fewer than half the donors pass; or the specimen arithmetic does not close. Any of those stops expansion on the current platform. That is the design working as intended.
+    </div>
+  </section>
+
+  <!-- 8. WHAT THIS IS NOT -->
+  <section class="panel" id="limits" role="tabpanel" aria-labelledby="tab-limits" tabindex="0">
+    <h2>What this is not — the limits, stated plainly</h2>
+    <p>This proposal is written with deliberately narrow claims. The limits below are not fine print; they are part of the design.</p>
+
+    <div class="callout bad">
+      <strong>What it does not claim.</strong> No cure. No clinical remission or tolerance. No permanent immune reprogramming. No proof of which cells made the IgE. No elimination of tissue- or bone-marrow-resident plasma cells. Timing patterns in IgE are descriptive only. IgG1/IgG4 results do not mirror the mouse IgG2c redirection. A result in blood cells does not establish anything about the whole person.
+    </div>
+
+    <ul>
+      <li><strong>Not a cure claim.</strong> A difference in IgE output in a dish, after a washout, would be a laboratory observation — not evidence that anyone could eat milk or egg safely.</li>
+      <li><strong>Not human-subjects research.</strong> The student topic proposes a literature-based paper and a hypothetical experiment. The faculty proposal requests a Stage 0 feasibility review only. No donor recruitment, blood collection, drug administration, or human-cell experiments are proposed or authorized by these documents. Any future human-specimen work would require a responsible investigator and applicable institutional, consent, and biosafety determinations.</li>
+      <li><strong>Not a food challenge.</strong> Nobody eats the allergen. Nobody changes medication. Nobody receives an experimental product.</li>
+      <li><strong>An IgE drop is not tolerance.</strong> Hua et al. (R4): food-specific IgE fell 49–89% on dupilumab while food challenges did not improve. The proposal&rsquo;s endpoint is IgE output, never a clinical outcome.</li>
+      <li><strong>Culture IgE cannot prove lineage.</strong> Chaudhary et al. (R5): multiple overlapping routes sustain IgE memory. Measuring IgE in a culture cannot identify the producing cells.</li>
+      <li><strong>Blood is not the whole immune system.</strong> PBMC culture contains circulating cells only. It does not represent lymph-node germinal centers (see the discussion question), bone-marrow plasma cells, or tissue-resident populations.</li>
+      <li><strong>Operational washout is not proof of zero drug.</strong> The two washout checks establish that occupancy is below qualified detection and signaling has recovered — not that no drug molecule remains.</li>
+      <li><strong>A model-allergen result is not a milk/egg result.</strong> Milk and egg remain the proof case for HLTH-20149 and need separate validation after any model-allergen finding.</li>
+      <li><strong>Below-LLOQ is bounded, never zero.</strong> A reading below the assay&rsquo;s lowest reliable level is reported as a bound — not as zero, and not as half the limit. Substituting a number would manufacture precision the assay does not have.</li>
+    </ul>
+
+    <h3>Open questions (not established)</h3>
+    <ul>
+      <li>Whether PBMC culture under-represents in-vivo IgE recall because it lacks germinal-center architecture — the subject of the separate discussion question, mouse-only evidence so far.</li>
+      <li>Whether any post-washout IgE difference would persist beyond the observation window, or appear for milk and egg specifically.</li>
+      <li>Whether a human allergen-specific IgE monoclonal calibrator can be sourced and validated for the assay — the reagent search is part of Stage 0.</li>
+      <li>Whether the specimen arithmetic closes for the full Phase 2 design on an approved donor source.</li>
     </ul>
   </section>
 
-  <!-- 4. DISCUSSION QUESTION — SEPARATE NOTE -->
+  <!-- 9. GLOSSARY -->
+  <section class="panel" id="glossary" role="tabpanel" aria-labelledby="tab-glossary" tabindex="0">
+    <h2>Glossary</h2>
+    <p>Every technical term on this page, in one or two plain sentences.</p>
+    <dl class="glossary">
+      <dt>Allergen</dt>
+      <dd>A substance — here, a food or airborne protein — that the immune system of an allergic person treats as a threat.</dd>
+      <dt>Allergen-specific IgE (sIgE)</dt>
+      <dd>IgE antibodies whose binding site recognizes one particular allergen, such as a milk protein.</dd>
+      <dt>Anaphylaxis</dt>
+      <dd>A severe, whole-body allergic reaction that can close the airway and drop blood pressure; a medical emergency.</dd>
+      <dt>B cell</dt>
+      <dd>A type of white blood cell that makes antibodies. Memory B cells remember past encounters; plasma cells are B cells specialized to secrete large amounts of antibody.</dd>
+      <dt>Calibrator</dt>
+      <dd>A reference standard of known concentration — here, a human allergen-specific IgE monoclonal antibody — used to convert an assay signal into a concentration.</dd>
+      <dt>Class-switch recombination</dt>
+      <dd>The process by which a B cell changes the class of antibody it produces — for example, switching to IgE — under signals such as IL-4.</dd>
+      <dt>Cohort rule</dt>
+      <dd>The prespecified pass/fail rule for the donor group: proceed with &ge;3 of 5 or &ge;4 of 6 donors passing; 3 of 6 means revise; below 50% means stop.</dd>
+      <dt>Dupilumab</dt>
+      <dd>A monoclonal antibody that blocks IL-4R&alpha;, the shared receptor chain for IL-4 and IL-13. Used for type-2 conditions such as atopic dermatitis and asthma — not an established food-allergy treatment.</dd>
+      <dt>Fc&epsilon;RI</dt>
+      <dd>The high-affinity receptor for IgE on mast cells and basophils. IgE bound to it arms the cell; allergen cross-linking triggers mediator release.</dd>
+      <dt>Germinal center</dt>
+      <dd>A structure in lymph nodes where B cells refine their antibodies with help from T follicular helper cells.</dd>
+      <dt>IgE</dt>
+      <dd>Immunoglobulin E — the antibody class that drives allergic reactions. Produced by B cells and plasma cells after class switching.</dd>
+      <dt>IL-4 / IL-13</dt>
+      <dd>Type-2 cytokines (signaling proteins). IL-4 drives B-cell class switching to IgE and type-2 polarization; IL-13 shares the IL-4R&alpha; receptor chain.</dd>
+      <dt>IL-4R&alpha;</dt>
+      <dd>Interleukin-4 receptor alpha — the shared receptor chain for IL-4 and IL-13, and the target of dupilumab.</dd>
+      <dt>LLOQ</dt>
+      <dd>Lower limit of quantification — the lowest concentration an assay can measure reliably. Currently unmeasured for this assay; it must be determined empirically.</dd>
+      <dt>MBC / memory B cell</dt>
+      <dd>A long-lived B cell that remembers a past encounter with an allergen and can rapidly respond on re-encounter.</dd>
+      <dt>MBC2</dt>
+      <dd>Type-2-polarized memory B cells, identified by Koenig et al. as associated with allergen-specific IgE memory.</dd>
+      <dt>Omalizumab</dt>
+      <dd>A monoclonal antibody that binds free IgE, used in allergy and asthma. Mentioned in the broader landscape, not part of this proposal&rsquo;s design.</dd>
+      <dt>PBMC</dt>
+      <dd>Peripheral blood mononuclear cells — the immune cells isolated from blood (lymphocytes and monocytes), the proposed starting material for the cultures.</dd>
+      <dt>Plasma cell</dt>
+      <dd>An antibody-secreting B cell. Long-lived plasma cells, mainly in bone marrow, can secrete antibody for months or years.</dd>
+      <dt>pSTAT6</dt>
+      <dd>Phosphorylated STAT6 — the activated form of the STAT6 transcription factor, measured as the immediate signaling readout of IL-4R&alpha; activity.</dd>
+      <dt>Restimulation</dt>
+      <dd>Exposing the cultured cells to the allergen again after the washout period, to ask whether the response differs from sham-treated cultures.</dd>
+      <dt>Sham</dt>
+      <dd>The control condition: cells handled identically to the treated ones but without the blocker — the comparison group for every contrast.</dd>
+      <dt>STAT6</dt>
+      <dd>Signal transducer and activator of transcription 6 — the transcription factor switched on by IL-4R&alpha; signaling; its phosphorylated form (pSTAT6) drives the type-2 gene program.</dd>
+      <dt>Washout</dt>
+      <dd>Removing the blocker from the culture and waiting, so that later measurements reflect the cells&rsquo; state after the drug is gone — verified here by two checks (occupancy below detection and pSTAT6 recovery).</dd>
+    </dl>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="panel" id="faq" role="tabpanel" aria-labelledby="tab-faq" tabindex="0">
+    <h2>Frequently asked questions</h2>
+    <p class="small">Questions a professor would ask — answered from the proposal only. Where the proposal does not answer something, that is stated.</p>
+
+    <details class="faq">
+      <summary>Why not just measure IgE in blood?</summary>
+      <p>Blood IgE reflects a person&rsquo;s whole history — years of exposure, long-lived plasma cells, and many allergens at once. The proposal asks a narrower, controlled question: in a dish, after temporary blockade and a qualified washout, does the IgE <em>output of the cultured cells</em> differ from sham-treated cultures? Only a culture system can isolate that contrast. A blood measurement could never separate a post-blockade effect from everything else that shapes serum IgE.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Why a PBMC culture?</summary>
+      <p>Peripheral blood mononuclear cells are the accessible adult human immune-cell population, and they contain the relevant B cells, including memory B cells. They can be cultured, blocked, washed, and restimulated under controlled conditions. The specimen source is one of the Stage 0 decisions for the host — it is not assumed to be settled. And PBMCs have a known limit, stated openly: they do not include lymph-node germinal centers or bone-marrow plasma cells (see the discussion question).</p>
+    </details>
+
+    <details class="faq">
+      <summary>What would a positive result actually mean?</summary>
+      <p>Only this: in that culture, over that observation window, after a qualified washout, IgE output from previously blocked cultures differed from sham-treated cultures. It would not mean the donor could tolerate the food, that any cell was permanently reprogrammed, or that the producing cells are known. A positive result would justify asking the next question — not claiming an answer to it.</p>
+    </details>
+
+    <details class="faq">
+      <summary>What would a negative result mean?</summary>
+      <p>That IgE output returned to sham levels after washout in this system — consistent with no durable change in these cultured cells over this window. It would not prove that nothing happens in the body, in tissue, or over a longer window. A clean negative result is still informative: it would close off this particular version of the durability hypothesis and save a host lab from pursuing it further.</p>
+    </details>
+
+    <details class="faq">
+      <summary>What kills this idea?</summary>
+      <p>Any of the Phase 1 gates failing: no suitable human IgE calibrator; the assay&rsquo;s lowest reliable reading cannot be made low enough to see the signal; the washout cannot be qualified (occupancy stays detectable or pSTAT6 does not recover); fewer than half the donors pass signal and recovery; or the specimen arithmetic does not close on an approved donor source. The proposal is designed to fail early and cheaply if any of those is true.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Why a model allergen first instead of milk or egg?</summary>
+      <p>A model allergen (Der p 1, Bet v 1, or Ara h 2) is high-prevalence and reagent-rich: the reagents, standards, and prior data exist to qualify an assay at all. Milk and egg remain the proof case for HLTH-20149, but a model-allergen result needs separate validation before anyone claims anything about milk or egg. Starting with the allergen that has the best reagents is how the assay gets built; the proof case comes after.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Is dupilumab a food-allergy treatment?</summary>
+      <p>No — not established. It lowers food-specific IgE while it is taken, and Hua et al. (R4) showed that fall did not come with improved food-challenge outcomes. Dupilumab is used for type-2 conditions such as atopic dermatitis and asthma. Any on-drug protection is not a cure, and this proposal does not test dupilumab as a treatment — it uses IL-4R&alpha; blockade as a laboratory tool to ask a durability question.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Why does the proposal refuse to say which cells made the IgE?</summary>
+      <p>Because the readout cannot support it. IgE accumulating in culture medium could come from plasma cells, from memory B cells differentiating during culture, or from newly switched B cells — and the proposal&rsquo;s readouts (kinetics, isotypes, phenotypes, ELISpot) are descriptive only. Chaudhary et al. (R5) review multiple overlapping routes to IgE memory, which is the conceptual basis for refusing the lineage claim. Identifying the producers would require a different experimental design.</p>
+    </details>
+
+    <details class="faq">
+      <summary>What is the professor actually being asked?</summary>
+      <p>A Stage 0 feasibility review: advise on the model allergen, the IgE calibrator, the specimen source, the minimum readouts, and whether the washout checks are practical. For the student topic, the ask is simpler: is the scope appropriate for a class paper, or should it focus on how pSTAT6 recovery informs the interpretation of later IgE measurements? No specimens, no experiments, and no approvals beyond advice are requested.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How is this different from oral immunotherapy (OIT)?</summary>
+      <p>OIT is a clinical treatment: a person eats gradually increasing amounts of the allergen under medical supervision to raise the reaction threshold while treatment continues. This proposal is not a treatment and involves no one eating anything. It is a laboratory question about whether IgE output in a cell culture stays changed after temporary receptor blockade and washout. The two share an interest in durable tolerance, but they operate at entirely different levels — clinic versus dish.</p>
+    </details>
+  </section>
+
+  <!-- 11. SOURCES — ANNOTATED -->
+  <section class="panel" id="sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
+    <h2>Sources — annotated</h2>
+    <p>Five references for the proposal, each with a plain-language note on what it supports and what it does not. They motivate the study and the reagent search — <strong>they do not validate the proposed assay or its numerical gates.</strong> The germinal-center paper is listed separately below as discussion-only.</p>
+
+    <div class="card">
+      <h3>R1 — Koenig et al., <em>Science Translational Medicine</em> (2024)</h3>
+      <p>Type 2-polarized memory B cells hold allergen-specific IgE memory. DOI: <a href="https://doi.org/10.1126/scitranslmed.adi0944">10.1126/scitranslmed.adi0944</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38324637/">38324637</a></p>
+      <p><strong>In plain language:</strong> among the memory B cells in allergic people, a distinct type-2-polarized subset (MBC2) tracks with the IgE memory of the allergen. It gives the proposal its cellular premise: there is a population whose IgE output could, in principle, change after blockade.</p>
+      <p><strong>Supports:</strong> type-2-polarized memory B cells (MBC2) are associated with allergen-specific IgE memory — the biological premise of the proposal.</p>
+      <p><strong>Does not support:</strong> the proposed assay itself, or any claim about post-blockade durability.</p>
+    </div>
+
+    <div class="card">
+      <h3>R2 — Bruton et al., <em>Science Immunology</em> (2026)</h3>
+      <p>Pathogenic IgE-fated memory B cell responses retain functional plasticity. DOI: <a href="https://doi.org/10.1126/sciimmunol.ady2268">10.1126/sciimmunol.ady2268</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41481696/">41481696</a></p>
+      <p><strong>In plain language:</strong> IgE-fated memory B cells are not locked in — when IL-4/IL-13 signaling is absent during allergen recall, their type-2 character diminishes. In mice, the cells could be durably diverted toward a different (IgG2c) fate; that diversion has not been shown in humans.</p>
+      <p><strong>Supports:</strong> blocking IL-4/IL-13 signaling during allergen recall diminishes the type-2 memory B-cell phenotype in mice and humans.</p>
+      <p><strong>Does not support:</strong> durable fate diversion in humans — sustained IFN-&gamma;-dependent IgG2c redirection was demonstrated in mice only. The human post-washout question is still untested.</p>
+    </div>
+
+    <div class="card">
+      <h3>R3 — Unique allergen-specific human IgE monoclonal antibodies derived from allergic patients, <em>Frontiers in Allergy</em> (2023)</h3>
+      <p>DOI: <a href="https://doi.org/10.3389/falgy.2023.1270326">10.3389/falgy.2023.1270326</a></p>
+      <p><strong>In plain language:</strong> researchers have derived human IgE monoclonal antibodies against specific allergens from allergic patients, using a feeder-based workflow. That matters because the proposal needs a human specific-IgE calibrator — a reference standard to turn an assay signal into a concentration — and this paper shows such reagents exist and how they can be made.</p>
+      <p><strong>Supports:</strong> human allergen-specific IgE reagents exist, and a feeder-based derivation workflow has been reported — relevant to the calibrator search.</p>
+      <p><strong>Does not support:</strong> validation of this post-washout assay, or of any of its numerical gates.</p>
+    </div>
+
+    <div class="card">
+      <h3>R4 — Hua et al., <em>Journal of Allergy and Clinical Immunology: In Practice</em> (2026) — new in Rev 30</h3>
+      <p>The Impact of Dupilumab Treatment on the Management of Comorbid Food Allergy. DOI: <a href="https://doi.org/10.1016/j.jaip.2026.09.012">10.1016/j.jaip.2026.09.012</a> &middot; <strong>No PMID is given — deliberately omitted: the lookup surfaced conflicting identifiers, so no PMID is asserted.</strong> Hua is the lead author; Abigail Lang is the corresponding author.</p>
+      <p><strong>In plain language:</strong> in 129 children prescribed dupilumab for other atopic disease, food-specific IgE fell sharply (49% milk, 70% peanut, 78% egg, 89% soy) — but food challenges during or after treatment did not get better; observed reaction and anaphylaxis rates were higher than before treatment. Because the study is retrospective and single-center, and the challenge comparison was not paired within patients, it does not show dupilumab caused more reactions. What it does show is that a falling IgE number is not, by itself, evidence of tolerance.</p>
+      <p><strong>Supports:</strong> a lower IgE measurement is not proof of clinical tolerance — the proposal&rsquo;s central guardrail.</p>
+      <p><strong>Does not support:</strong> that dupilumab caused more reactions, or any answer to the proposed human post-washout question.</p>
+    </div>
+
+    <div class="card">
+      <h3>R5 — Chaudhary et al., <em>Cell Reports</em> (2026) — new in Rev 30</h3>
+      <p>Multiple roads to IgE memory: A pluralistic model of IgE immunity. DOI: <a href="https://doi.org/10.1016/j.celrep.2026.117312">10.1016/j.celrep.2026.117312</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42035417/">42035417</a> &middot; Review</p>
+      <p><strong>In plain language:</strong> this review argues there is no single universal pathway that sustains IgE memory — persistence emerges from multiple complementary, non-mutually-exclusive routes across tissues and contexts, and IL-4/IL-13 blockade halts new IgE production without fully eliminating circulating IgE. If memory has many roads, one culture readout cannot identify which road produced the IgE.</p>
+      <p><strong>Supports:</strong> IgE memory is sustained by multiple overlapping routes — which is why culture IgE alone cannot establish the producing cells&rsquo; lineage.</p>
+      <p><strong>Does not support:</strong> any new experimental result; it is a review, not a new experiment. It does not answer the proposed human post-washout question.</p>
+    </div>
+
+    <div class="card">
+      <h3>Discussion-only — Villazala-Merino et al., <em>Immunity</em> (2026)</h3>
+      <p>Germinal center interleukin-4 microniches drive tissue divergence of IgE memory B cell responses. DOI: <a href="https://doi.org/10.1016/j.immuni.2026.08.013">10.1016/j.immuni.2026.08.013</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42777702/">42777702</a></p>
+      <p><strong>In plain language:</strong> in mouse models of airborne allergy, B cells in lymph-node germinal centers relied on a local pocket of IL-4 supplied by helper T cells to sustain IgE recall; B cells in the lung followed a different, germinal-center-independent route. Disrupting the germinal-center IL-4 supply during recall sharply reduced allergen-specific IgE.</p>
+      <p><strong>Not one of the proposal&rsquo;s five references.</strong> It is the source for the separate discussion question (see the Discussion tab): whether to state that a standard PBMC culture does not recreate lymph-node germinal-center architecture. Mouse airborne-allergen model; it does not show the contribution to adult human food-allergen recall.</p>
+    </div>
+
+    <p class="small">Evidence status, as stated in the proposal: the publication records and accessible source text for R1–R3 were checked for this revision. This was not a systematic novelty review, and the host must review full primary methods and current literature before making a novelty claim. Unverified abbreviated references from earlier drafts were not carried forward as established support.</p>
+  </section>
+
+  <!-- 12. DISCUSSION QUESTION — SEPARATE NOTE -->
   <section class="panel" id="discussion" role="tabpanel" aria-labelledby="tab-discussion" tabindex="0">
     <h2>Discussion question — a separate note</h2>
     <p class="small">An optional question to ask the professor. It is <strong>not</strong> an amendment to the proposal and <strong>not</strong> a go/no-go criterion.</p>
@@ -253,56 +624,7 @@
     </object>
   </section>
 
-  <!-- 5. SOURCES -->
-  <section class="panel" id="sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
-    <h2>Sources</h2>
-    <p>Five references for the proposal. They motivate the study and the reagent search — <strong>they do not validate the proposed assay or its numerical gates.</strong> The germinal-center paper is listed separately below as discussion-only.</p>
-
-    <div class="card">
-      <h3>R1 — Koenig et al., <em>Science Translational Medicine</em> (2024)</h3>
-      <p>Type 2-polarized memory B cells hold allergen-specific IgE memory. DOI: <a href="https://doi.org/10.1126/scitranslmed.adi0944">10.1126/scitranslmed.adi0944</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38324637/">38324637</a></p>
-      <p><strong>Supports:</strong> type-2-polarized memory B cells (MBC2) are associated with allergen-specific IgE memory — the biological premise of the proposal.</p>
-      <p><strong>Does not support:</strong> the proposed assay itself, or any claim about post-blockade durability.</p>
-    </div>
-
-    <div class="card">
-      <h3>R2 — Bruton et al., <em>Science Immunology</em> (2026)</h3>
-      <p>Pathogenic IgE-fated memory B cell responses retain functional plasticity. DOI: <a href="https://doi.org/10.1126/sciimmunol.ady2268">10.1126/sciimmunol.ady2268</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41481696/">41481696</a></p>
-      <p><strong>Supports:</strong> blocking IL-4/IL-13 signaling during allergen recall diminishes the type-2 memory B-cell phenotype in mice and humans.</p>
-      <p><strong>Does not support:</strong> durable fate diversion in humans — sustained IFN-&gamma;-dependent IgG2c redirection was demonstrated in mice only. The human post-washout question is still untested.</p>
-    </div>
-
-    <div class="card">
-      <h3>R3 — Unique allergen-specific human IgE monoclonal antibodies derived from allergic patients, <em>Frontiers in Allergy</em> (2023)</h3>
-      <p>DOI: <a href="https://doi.org/10.3389/falgy.2023.1270326">10.3389/falgy.2023.1270326</a></p>
-      <p><strong>Supports:</strong> human allergen-specific IgE reagents exist, and a feeder-based derivation workflow has been reported — relevant to the calibrator search.</p>
-      <p><strong>Does not support:</strong> validation of this post-washout assay, or of any of its numerical gates.</p>
-    </div>
-
-    <div class="card">
-      <h3>R4 — Hua et al., <em>Journal of Allergy and Clinical Immunology: In Practice</em> (2026) — new in Rev 30</h3>
-      <p>The Impact of Dupilumab Treatment on the Management of Comorbid Food Allergy. DOI: <a href="https://doi.org/10.1016/j.jaip.2026.09.012">10.1016/j.jaip.2026.09.012</a> &middot; <strong>No PMID is given — deliberately omitted: the lookup surfaced conflicting identifiers, so no PMID is asserted.</strong> Hua is the lead author; Abigail Lang is the corresponding author.</p>
-      <p><strong>Supports:</strong> in 129 children prescribed dupilumab, median food-specific IgE fell 49% (milk), 70% (peanut), 78% (egg), 89% (soy) — yet oral food challenges during or after treatment had higher observed reaction (47.5% vs 20.9%) and anaphylaxis (25% vs 9%) rates than before treatment. A lower IgE measurement is not proof of clinical tolerance.</p>
-      <p><strong>Does not support:</strong> that dupilumab caused more reactions — retrospective, single-center, and the challenge comparison was not paired within patients. It does not answer the proposed human post-washout question.</p>
-    </div>
-
-    <div class="card">
-      <h3>R5 — Chaudhary et al., <em>Cell Reports</em> (2026) — new in Rev 30</h3>
-      <p>Multiple roads to IgE memory: A pluralistic model of IgE immunity. DOI: <a href="https://doi.org/10.1016/j.celrep.2026.117312">10.1016/j.celrep.2026.117312</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42035417/">42035417</a> &middot; Review</p>
-      <p><strong>Supports:</strong> IgE memory is sustained by multiple overlapping routes — which is why culture IgE alone cannot establish the producing cells&rsquo; lineage.</p>
-      <p><strong>Does not support:</strong> any new experimental result; it is a review, not a new experiment. It does not answer the proposed human post-washout question.</p>
-    </div>
-
-    <div class="card">
-      <h3>Discussion-only — Villazala-Merino et al., <em>Immunity</em> (2026)</h3>
-      <p>Germinal center interleukin-4 microniches drive tissue divergence of IgE memory B cell responses. DOI: <a href="https://doi.org/10.1016/j.immuni.2026.08.013">10.1016/j.immuni.2026.08.013</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42777702/">42777702</a></p>
-      <p><strong>Not one of the proposal&rsquo;s five references.</strong> It is the source for the separate discussion question (see the Discussion tab): whether to state that a standard PBMC culture does not recreate lymph-node germinal-center architecture. Mouse airborne-allergen model; it does not show the contribution to adult human food-allergen recall.</p>
-    </div>
-
-    <p class="small">Evidence status, as stated in the proposal: the publication records and accessible source text for R1–R3 were checked for this revision. This was not a systematic novelty review, and the host must review full primary methods and current literature before making a novelty claim. Unverified abbreviated references from earlier drafts were not carried forward as established support.</p>
-  </section>
-
-  <!-- 6. PROGRESS -->
+  <!-- 13. PROGRESS -->
   <section class="panel" id="progress" role="tabpanel" aria-labelledby="tab-progress" tabindex="0">
     <h2>Progress — how this proposal got here</h2>
     <p>An honest revision trail. Each step superseded the wording before it; earlier versions are preserved in the repository history and in PR #4007.</p>
@@ -312,12 +634,12 @@
       <li><strong>v4 — bounded feasibility, Gates A&ndash;C — PR Rev 28</strong>Kinetics downgraded to descriptive only; Tier 3 de-overclaimed to an unresolved-mechanism branch; IgG1/IgG4 decoupled from mouse IgG2c; feeder reclassified as a separate assay variant; a concurrent no-restimulation control added.</li>
       <li class="skipped"><strong>Revised v4 — superseded before filing, never filed</strong>Added a sensitivity worksheet and illustrative cell arithmetic. Replaced by v5 before it was filed as a revision.</li>
       <li><strong>v5 — PR Rev 29</strong>Stage 0 decision requested; five-row washout decision matrix; refined cohort rule (&ge;3 of 5 or &ge;4 of 6 to proceed; 3 of 6 = revise); Phase 2 default endpoint is post-washout output from a dedicated endpoint culture. Protocol Rev 9.</li>
-      <li class="current"><strong>v5 literature update — current — PR Rev 30</strong>Two 2026 citations added (Hua et al. — an IgE drop is not tolerance; Chaudhary et al. — multiple routes to IgE memory), for five references total. Decision reframed for class: feedback on the question and design, not approval to collect specimens or begin experiments. Student topic and germinal-center IL-4 discussion question filed as companions. Protocol stays at Rev 9 — no rule changes.</li>
+      <li class="current"><strong>v5 literature update — current — PR Rev 30</strong>Two 2026 citations added (Hua et al. — an IgE drop is not tolerance; Chaudhary et al. — multiple routes to IgE memory), for five references total. Decision reframed for class: feedback on the question and design, not approval to collect specimens or begin experiments. Student topic and germinal-center IL-4 discussion question filed as companions. Protocol stays at Rev 9 — no rule changes. Site expanded with background, pathway, science, experiment, limits, glossary and FAQ sections, all on the same Rev 30 content.</li>
     </ol>
     <p class="small">Only what is known is stated above. No dates or details beyond the revision record have been added.</p>
   </section>
 
-  <!-- 7. LINKS -->
+  <!-- 14. LINKS -->
   <section class="panel" id="links" role="tabpanel" aria-labelledby="tab-links" tabindex="0">
     <h2>Links</h2>
     <ul>
@@ -332,7 +654,7 @@
   </section>
 
   <footer>
-    <p>This page always shows the latest iteration. Whenever the proposal is revised, the PDFs and this page are updated in place on the <code>main</code> branch — the URLs do not change. v5 literature update (PR Rev 30, 2026-12-05) is current; earlier versions are preserved in the repository history and in PR #4007. (The revised-v4 draft was superseded by v5 before filing and was never published.)</p>
+    <p>This page always shows the latest iteration. Whenever the proposal is revised, the PDFs and this page are updated in place on the <code>main</code> branch — the URLs do not change. v5 literature update (PR Rev 30, 2026-12-05) is current; earlier versions are preserved in the repository history and in PR #4007. (The revised-v4 draft was superseded by v5 before filing and was never published.) Background, pathway, science, experiment, limits, glossary and FAQ sections explain the same Rev 30 content in plain language; they add no new claims and no new citations.</p>
   </footer>
 </main>
 
