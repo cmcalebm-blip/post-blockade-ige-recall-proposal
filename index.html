@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post-Blockade IgE Recall — Bounded Feasibility &amp; Assay Plan (HLTH-20149)</title>
+<title>Post-Blockade IgE Recall — Faculty Feasibility-Review Draft v5 (HLTH-20149)</title>
 <style>
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #f7f5f0; margin: 0; }
   main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
@@ -21,8 +21,8 @@
 </head>
 <body>
 <main>
-  <h1>Post-Blockade IgE Recall — Bounded Feasibility &amp; Assay Plan</h1>
-  <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; Faculty-review draft v4, December 2026 &middot; Last updated: 2026-12-05 (v4)</p>
+  <h1>Post-Blockade IgE Recall — Faculty Feasibility-Review Draft v5</h1>
+  <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; Faculty feasibility-review draft v5, December 5, 2026 &middot; Last updated: 2026-12-05 (v5)</p>
 
   <p><a class="btn" href="proposal.pdf">Read the full proposal (PDF)</a>
   <a class="btn secondary" href="https://github.com/Okidoki9903/unsolved-science/pull/4007">Full project record — PR #4007</a></p>
@@ -31,24 +31,24 @@
     <h2 style="margin-top:0">What this asks, in plain language</h2>
     <p>After a temporary IL-4R&alpha; blockade (a dupilumab-type drug) is used during an allergen recall, does allergen-specific IgE stay lower once the drug is fully washed out — or does it rebound?</p>
     <p>The work is done in a dish, on donated blood cells from adults with allergy. No one receives an experimental product, undergoes a food challenge, or changes any medication.</p>
-    <p><strong>What is new in v4:</strong> Phase 1 is now split into three bounded gates — <strong>Gate A</strong> (prove the IgE test works in culture fluid, not just in blood serum), <strong>Gate B</strong> (prove the allergen reliably triggers IgE in the dish), and <strong>Gate C</strong> (prove the drug is really gone before the second recall). The plan also pulls back several claims v3 made too strongly: timing patterns in IgE are now treated as descriptive clues only, not proof of which cells made the IgE; if signaling stays low after washout, the mechanism is openly unresolved and that result goes in a separate exploratory branch, not in the clean comparison; and the IgG1/IgG4 readouts are reported on their own, with no claim they mirror the mouse IgG2c result.</p>
+    <p><strong>What is new in v5:</strong> the ask is now smaller and more honest — a <strong>Stage 0 feasibility review</strong>, not approval to run the experiment. The lab is asked whether the study can even be done: can the IgE be measured, can the drug be shown to be gone, and do the cells and samples add up? Washout now has a strict five-row decision table: only if the drug is undetectable <em>and</em> the cells' signaling has recovered does the result count as post-washout — any other combination is indeterminate, or washout not demonstrated. And the main Phase 2 result is now defined as <strong>post-washout output</strong> (how much IgE is in the dish after washout), not proof of newly triggered recall, unless the lab adds the extra no-restimulation control cultures that would isolate the recall effect.</p>
     <p>Phase 1 is still anchored to a single high-prevalence, reagent-rich <strong>model allergen</strong> — house dust mite Der p 1, birch pollen Bet v 1, or peanut Ara h 2, whichever the host lab can do fastest — instead of milk or egg. The platform is framed across IgE-mediated allergic diseases (asthma, atopic dermatitis, allergic rhinitis, food allergy) as a broadly applicable tool for testing whether a type-2 biologic's effect lasts after the drug is gone.</p>
     <p><strong>Milk and egg remain the proof case.</strong> HLTH-20149 is still a milk + egg project, and a model-allergen result alone does not prove anything about milk or egg — the milk/egg proof case still has to be run in milk/egg donors.</p>
   </div>
 
-  <h2>Phase 1 — the only phase this proposal asks a mentor to approve</h2>
-  <p>Just proving the assay works: 5–6 adult donors, one model allergen, with strict gates before anything else happens. A result only counts if matched-allergen IgE is at least 2-fold above both unstimulated and irrelevant-allergen controls, above the assay's quantitation floor after subtracting Day 0 carryover, with duplicate CV &le;20% and viable cell recovery &ge;50%. Phase 1 reports exact pass counts (for example, at least 3 of 5 or 3 of 6 donors passing Gates B–C). If fewer than half of qualified donors pass after one optimization cycle, the project halts — no cherry-picking responders.</p>
-  <p>Two safeguards are new in v4. First, a <strong>concurrent no-restimulation control</strong>: for the key C and D histories, a matched culture is continued without adding allergen at Recall 2, so newly triggered IgE can be separated from IgE that was still being secreted from the first recall. Without that control, results may only be called "post-washout IgE output" — never "post-washout recall." Second, <strong>feeder cells are a separate variant</strong>: if thawed Day-0 cells are added to rescue a failing culture, that is a different assay needing its own qualification — it cannot prove anything about B-cell memory on its own, because the added cells bring fresh B cells with them.</p>
+  <h2>Stage 0 — the only thing this proposal asks for now</h2>
+  <p>A feasibility review: can the lab lock a model allergen, find a suitable IgE calibrator, source the specimens, and show the washout checks are practical? No donor recruitment and no experimental work are authorized by this document. Phase 1 — proving the assay works in 5–6 adult donors, one model allergen — comes only if Stage 0 supports it.</p>
+  <p>Phase 1 keeps the strict gates: a result only counts if matched-allergen IgE is at least 2-fold above both unstimulated and irrelevant-allergen controls, above the assay's quantitation floor after subtracting Day 0 carryover, with duplicate CV &le;20% and viable cell recovery &ge;50%. The cohort rule is now sharper: proceed with at least 3 of 5 or 4 of 6 donors passing both signal and recovery; 3 of 6 means revise, not proceed; below half means stop. Every enrolled donor counts in the denominator, and a single optimization cycle must be re-tested on a fresh cohort — results are never pooled to pass. The test's sensitivity must be measured first (its lowest reliable reading is currently unmeasured), and a planning formula estimates whether the expected IgE signal should even be detectable. <strong>Feeder cells are a separate variant</strong>: if thawed Day-0 cells are added to rescue a failing culture, that is a different assay needing its own qualification — it cannot prove anything about B-cell memory on its own, because the added cells bring fresh B cells with them.</p>
 
   <h2>Phase 2 — only if Phase 1 passes</h2>
   <p>Four paired conditions per donor (untreated / continuous blockade / blockade-then-washout-then-recall / sham washout) in 10–12 assay-qualified donors. Explicitly exploratory: its sample size is meant to determine whether the effect warrants a confirmatory study.</p>
-  <p>The primary comparison is C vs. D allergen-triggered IgE above the matched no-restimulation continuation, in donors whose washout signaling has recovered. Washout is verified in tiers, and if signaling stays suppressed after the drug is undetectable, that result is analyzed separately as an unresolved persistence branch — not counted as a clean blockade-free recall.</p>
+  <p>The default result is <strong>post-washout output</strong>: for each donor, C minus D in the change in IgE concentration from the start of the second window to the endpoint, measured in a dedicated culture with no sampling in between and a separately allocated entry sample per condition. Only if the lab adds time-matched cultures that are <em>not</em> re-stimulated can the result be called restimulation-specific — the contrast (C restimulated &minus; C not restimulated) &minus; (D restimulated &minus; D not restimulated). Readings below the test's lowest reliable level are treated as bounded ranges, not as zero, and a missing sample is never treated as a low reading. The cell budget is now a worksheet the host fills in and signs — one row per arm and time point — and Phase 2 stays on hold until it closes.</p>
 
   <h2>What it does not claim</h2>
   <ul>
     <li>No cure, clinical remission, or tolerance claim.</li>
     <li>A positive or negative result in blood cells does not establish clinical remission, and it does not establish elimination of tissue- or bone-marrow-resident plasma cells.</li>
-    <li>Reduced total IgE in culture is not, by itself, proof that memory B cells were reprogrammed. The proposal locks a three-tier hierarchy: (1) primary — paired C-vs-D allergen-elicited IgE above the matched no-restimulation continuation, in donors passing Gate C; (2) secondary — cell viability and recovery, exploratory sIgG1/sIgG4 concentrations and ratios reported separately, IFN-&gamma; context, and separate reporting of any persistent-signaling branch; (3) exploratory — IgE output normalized to recovered B cells. Lineage/fate alteration is a downstream hypothesis Phase 2 alone cannot establish.</li>
+    <li>Reduced total IgE in culture is not, by itself, proof that memory B cells were reprogrammed. The proposal locks a three-tier hierarchy: (1) primary — paired C-vs-D change in post-washout IgE output, from a dedicated endpoint culture with a matched entry sample, in donors whose washout passes the decision matrix; (2) secondary — cell viability and recovery, exploratory sIgG1/sIgG4 concentrations and ratios reported separately, IFN-&gamma; context; (3) exploratory — IgE output normalized to recovered B cells. Lineage/fate alteration is a downstream hypothesis Phase 2 alone cannot establish.</li>
     <li>Timing patterns in IgE are descriptive only — they cannot prove which cells made the IgE or that a class switch happened.</li>
     <li>IgG1/IgG4 results do not mirror the mouse IgG2c redirection, and no human-equivalence claim is made.</li>
   </ul>
@@ -65,7 +65,7 @@
   </ul>
 
   <footer>
-    <p>This page always shows the latest iteration. Whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch — the URLs do not change. v4 (2026-12-05) replaces v3; the earlier versions are preserved in the repository history and in PR #4007.</p>
+    <p>This page always shows the latest iteration. Whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch — the URLs do not change. v5 (2026-12-05) replaces v4; the earlier versions are preserved in the repository history and in PR #4007. (The revised-v4 draft was superseded by v5 before filing and was never published.)</p>
   </footer>
 </main>
 </body>
