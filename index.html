@@ -3,70 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post-Blockade IgE Recall — Faculty Feasibility-Review Draft v5 (HLTH-20149)</title>
+<meta name="description" content="Post-blockade allergen-specific IgE output in adult human cell cultures — faculty feasibility-review draft v5 (HLTH-20149), plus a biochemistry student topic proposal.">
+<title>Post-Blockade IgE Output — Faculty Feasibility-Review Draft v5 (HLTH-20149)</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #f7f5f0; margin: 0; }
-  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-  h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: .25rem; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; }
-  .meta { color: #555; font-size: .95rem; }
-  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-  .btn { display: inline-block; background: #1a1a2e; color: #fff; padding: .7rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin: .25rem .5rem .25rem 0; }
-  .btn.secondary { background: #fff; color: #1a1a2e; border: 1px solid #1a1a2e; }
-  ul { padding-left: 1.25rem; }
+  :root {
+    --ink: #1a1a2e; --muted: #5a5a6a; --line: #ddd8cc; --bg: #f7f5f0;
+    --card: #ffffff; --accent: #1a3a6b; --accent-soft: #e8eef7; --gold: #8a6d2b;
+    --good: #1e6b3a; --warn: #8a5a00; --bad: #8a1f1f;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--ink); background: var(--bg); margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Header */
+  header.hero { background: var(--ink); color: #fff; padding: 2.25rem 1.25rem 1.75rem; }
+  header.hero .wrap { max-width: 860px; margin: 0 auto; }
+  header.hero h1 { font-size: 1.65rem; line-height: 1.25; margin: 0 0 .5rem; font-weight: 700; }
+  header.hero p.lede { font-size: 1.05rem; color: #d8d8e2; margin: 0 0 .75rem; max-width: 62ch; }
+  header.hero .meta { color: #a9a9bd; font-size: .9rem; margin: 0; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .badge { display: inline-block; font-size: .8rem; font-weight: 600; padding: .3rem .65rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); color: #fff; }
+
+  /* Sticky tab nav */
+  nav.tabs { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 1px 6px rgba(0,0,0,.06); }
+  nav.tabs .wrap { max-width: 860px; margin: 0 auto; padding: 0 .75rem; display: flex; flex-wrap: wrap; gap: .15rem; }
+  nav.tabs button {
+    appearance: none; background: none; border: none; border-bottom: 3px solid transparent;
+    font: inherit; font-size: .95rem; font-weight: 600; color: var(--muted);
+    padding: .85rem .8rem .7rem; cursor: pointer; white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  h2 { font-size: 1.3rem; margin: 1.75rem 0 .6rem; line-height: 1.3; }
+  h2:first-child { margin-top: .25rem; }
+  h3 { font-size: 1.08rem; margin: 1.4rem 0 .4rem; }
+  p { margin: .55rem 0; }
+  ul, ol { padding-left: 1.3rem; }
   li { margin-bottom: .4rem; }
-  footer { color: #666; font-size: .9rem; margin-top: 2.5rem; border-top: 1px solid #ddd; padding-top: 1rem; }
-  a { color: #1a3a6b; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+  .card h2, .card h3 { margin-top: 0; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: .9rem 1.1rem; margin: 1.1rem 0; }
+  .callout.warn { border-left-color: var(--gold); background: #faf3df; }
+  .btn { display: inline-block; background: var(--ink); color: #fff; padding: .7rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin: .25rem .5rem .25rem 0; }
+  .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--ink); }
+  .btn:hover { opacity: .88; }
+  .small { font-size: .9rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+  th, td { text-align: left; padding: .55rem .6rem; border: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); }
+  .verdict-pass { color: var(--good); font-weight: 700; }
+  .verdict-ind { color: var(--warn); font-weight: 700; }
+  .verdict-no { color: var(--bad); font-weight: 700; }
+  code { background: #efede6; padding: .1rem .35rem; border-radius: 4px; font-size: .92em; }
+  .pdf-frame { width: 100%; height: 78vh; min-height: 560px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) {
+    header.hero h1 { font-size: 1.35rem; }
+    .two-col { grid-template-columns: 1fr; }
+    nav.tabs button { padding: .75rem .55rem .6rem; font-size: .88rem; }
+    .pdf-frame { height: 65vh; min-height: 420px; }
+  }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { position: relative; padding: 0 0 1.1rem 1.6rem; border-left: 2px solid var(--line); margin: 0 0 0 .4rem; }
+  .timeline li::before { content: ""; position: absolute; left: -.45rem; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--accent); }
+  .timeline li.current::before { background: var(--good); box-shadow: 0 0 0 1px var(--good); }
+  .timeline li.skipped::before { background: #b9b4a6; box-shadow: 0 0 0 1px #b9b4a6; }
+  .timeline strong { display: block; }
+  footer { color: var(--muted); font-size: .88rem; margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  @media print {
+    nav.tabs { display: none; }
+    section.panel { display: block !important; page-break-before: always; }
+    section.panel:first-of-type { page-break-before: avoid; }
+    .pdf-frame { height: 500px; }
+    body { background: #fff; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Post-Blockade IgE Recall — Faculty Feasibility-Review Draft v5</h1>
-  <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; Faculty feasibility-review draft v5, December 5, 2026 &middot; Last updated: 2026-12-05 (v5)</p>
 
-  <p><a class="btn" href="proposal.pdf">Read the full proposal (PDF)</a>
-  <a class="btn secondary" href="https://github.com/Okidoki9903/unsolved-science/pull/4007">Full project record — PR #4007</a></p>
-
-  <div class="card">
-    <h2 style="margin-top:0">What this asks, in plain language</h2>
-    <p>After a temporary IL-4R&alpha; blockade (a dupilumab-type drug) is used during an allergen recall, does allergen-specific IgE stay lower once the drug is fully washed out — or does it rebound?</p>
-    <p>The work is done in a dish, on donated blood cells from adults with allergy. No one receives an experimental product, undergoes a food challenge, or changes any medication.</p>
-    <p><strong>What is new in v5:</strong> the ask is now smaller and more honest — a <strong>Stage 0 feasibility review</strong>, not approval to run the experiment. The lab is asked whether the study can even be done: can the IgE be measured, can the drug be shown to be gone, and do the cells and samples add up? Washout now has a strict five-row decision table: only if the drug is undetectable <em>and</em> the cells' signaling has recovered does the result count as post-washout — any other combination is indeterminate, or washout not demonstrated. And the main Phase 2 result is now defined as <strong>post-washout output</strong> (how much IgE is in the dish after washout), not proof of newly triggered recall, unless the lab adds the extra no-restimulation control cultures that would isolate the recall effect.</p>
-    <p>Phase 1 is still anchored to a single high-prevalence, reagent-rich <strong>model allergen</strong> — house dust mite Der p 1, birch pollen Bet v 1, or peanut Ara h 2, whichever the host lab can do fastest — instead of milk or egg. The platform is framed across IgE-mediated allergic diseases (asthma, atopic dermatitis, allergic rhinitis, food allergy) as a broadly applicable tool for testing whether a type-2 biologic's effect lasts after the drug is gone.</p>
-    <p><strong>Milk and egg remain the proof case.</strong> HLTH-20149 is still a milk + egg project, and a model-allergen result alone does not prove anything about milk or egg — the milk/egg proof case still has to be run in milk/egg donors.</p>
+<header class="hero">
+  <div class="wrap">
+    <h1>Post-Blockade Allergen-Specific IgE Output in Adult Human Cell Cultures</h1>
+    <p class="lede">After a temporary IL-4R&alpha; blockade — and after the drug is verified to be washed out — does allergen-specific IgE output stay different from sham-treated cultures?</p>
+    <p class="meta">HLTH-20149 &middot; Author: cmcalebm-blip &middot; Faculty feasibility-review draft v5, December 5, 2026</p>
+    <div class="badges" aria-label="Document status">
+      <span class="badge">Stage 0 review requested</span>
+      <span class="badge">No donor recruitment</span>
+      <span class="badge">No experiments proposed yet</span>
+      <span class="badge">v5 &middot; current</span>
+    </div>
   </div>
+</header>
 
-  <h2>Stage 0 — the only thing this proposal asks for now</h2>
-  <p>A feasibility review: can the lab lock a model allergen, find a suitable IgE calibrator, source the specimens, and show the washout checks are practical? No donor recruitment and no experimental work are authorized by this document. Phase 1 — proving the assay works in 5–6 adult donors, one model allergen — comes only if Stage 0 supports it.</p>
-  <p>Phase 1 keeps the strict gates: a result only counts if matched-allergen IgE is at least 2-fold above both unstimulated and irrelevant-allergen controls, above the assay's quantitation floor after subtracting Day 0 carryover, with duplicate CV &le;20% and viable cell recovery &ge;50%. The cohort rule is now sharper: proceed with at least 3 of 5 or 4 of 6 donors passing both signal and recovery; 3 of 6 means revise, not proceed; below half means stop. Every enrolled donor counts in the denominator, and a single optimization cycle must be re-tested on a fresh cohort — results are never pooled to pass. The test's sensitivity must be measured first (its lowest reliable reading is currently unmeasured), and a planning formula estimates whether the expected IgE signal should even be detectable. <strong>Feeder cells are a separate variant</strong>: if thawed Day-0 cells are added to rescue a failing culture, that is a different assay needing its own qualification — it cannot prove anything about B-cell memory on its own, because the added cells bring fresh B cells with them.</p>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist" aria-label="Proposal sections">
+    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" id="tab-proposal" aria-controls="proposal" aria-selected="false" tabindex="-1" data-tab="proposal">Full Proposal</button>
+    <button role="tab" id="tab-student" aria-controls="student" aria-selected="false" tabindex="-1" data-tab="student">Student Topic</button>
+    <button role="tab" id="tab-sources" aria-controls="sources" aria-selected="false" tabindex="-1" data-tab="sources">Sources</button>
+    <button role="tab" id="tab-progress" aria-controls="progress" aria-selected="false" tabindex="-1" data-tab="progress">Progress</button>
+    <button role="tab" id="tab-links" aria-controls="links" aria-selected="false" tabindex="-1" data-tab="links">Links</button>
+  </div>
+</nav>
 
-  <h2>Phase 2 — only if Phase 1 passes</h2>
-  <p>Four paired conditions per donor (untreated / continuous blockade / blockade-then-washout-then-recall / sham washout) in 10–12 assay-qualified donors. Explicitly exploratory: its sample size is meant to determine whether the effect warrants a confirmatory study.</p>
-  <p>The default result is <strong>post-washout output</strong>: for each donor, C minus D in the change in IgE concentration from the start of the second window to the endpoint, measured in a dedicated culture with no sampling in between and a separately allocated entry sample per condition. Only if the lab adds time-matched cultures that are <em>not</em> re-stimulated can the result be called restimulation-specific — the contrast (C restimulated &minus; C not restimulated) &minus; (D restimulated &minus; D not restimulated). Readings below the test's lowest reliable level are treated as bounded ranges, not as zero, and a missing sample is never treated as a low reading. The cell budget is now a worksheet the host fills in and signs — one row per arm and time point — and Phase 2 stays on hold until it closes.</p>
+<main>
 
-  <h2>What it does not claim</h2>
-  <ul>
-    <li>No cure, clinical remission, or tolerance claim.</li>
-    <li>A positive or negative result in blood cells does not establish clinical remission, and it does not establish elimination of tissue- or bone-marrow-resident plasma cells.</li>
-    <li>Reduced total IgE in culture is not, by itself, proof that memory B cells were reprogrammed. The proposal locks a three-tier hierarchy: (1) primary — paired C-vs-D change in post-washout IgE output, from a dedicated endpoint culture with a matched entry sample, in donors whose washout passes the decision matrix; (2) secondary — cell viability and recovery, exploratory sIgG1/sIgG4 concentrations and ratios reported separately, IFN-&gamma; context; (3) exploratory — IgE output normalized to recovered B cells. Lineage/fate alteration is a downstream hypothesis Phase 2 alone cannot establish.</li>
-    <li>Timing patterns in IgE are descriptive only — they cannot prove which cells made the IgE or that a class switch happened.</li>
-    <li>IgG1/IgG4 results do not mirror the mouse IgG2c redirection, and no human-equivalence claim is made.</li>
-  </ul>
+  <!-- 1. OVERVIEW -->
+  <section class="panel active" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+    <h2>The question, in plain language</h2>
+    <p>Allergy is driven in part by IgE antibodies. A drug that blocks the IL-4 receptor (IL-4R&alpha;, the dupilumab-type pathway) can quiet the type-2 immune signaling that supports IgE. The question here is about <strong>durability</strong>: if that blockade is only temporary, and the drug is then fully washed out of the culture, does allergen-specific IgE output stay different from cultures that were never blocked — or does it bounce straight back?</p>
+    <p>All of this would be tested in a dish, in adult human immune-cell cultures. No one receives an experimental product, undergoes a food challenge, or changes any medication.</p>
 
-  <h2>The key risk, stated in the proposal</h2>
-  <p>An older human study found IL-4 plus anti-CD40 raised total IgE markedly while allergen-specific IgE did not follow — allergen-specific output in culture can be dominated by pre-existing committed secretors rather than newly recruited memory cells. That is exactly what Gates A–B are designed to rule out before any blockade contrast is tested. Bruton et al. 2026 (PMID 41481696) showed IL-4/IL-13 blockade during recall diminished the type-2 memory B-cell phenotype in mice and humans, with durable redirection shown only in mice — the human post-washout question is still untested, and the novelty claim here is provisional pending full-text and supplement verification.</p>
+    <div class="callout">
+      <strong>What this site asks for: a Stage 0 feasibility review only.</strong>
+      Would a host laboratory review whether a staged feasibility study can even be done — measuring allergen-specific IgE accumulation in adult human cell cultures, and distinguishing a post-blockade difference from lingering drug? The lab is asked to advise on the model allergen, the IgE calibrator, the specimen source, the minimum readouts, and whether the washout checks are practical. Phase 1 (proving the assay works) and Phase 2 (the paired comparison) would need separate approval later. <strong>No donor recruitment and no experimental work are authorized by this document.</strong>
+    </div>
 
-  <h2>Links</h2>
-  <ul>
-    <li>Full proposal (PDF, stable link): <a href="proposal.pdf">proposal.pdf</a></li>
-    <li>Full project record: <a href="https://github.com/Okidoki9903/unsolved-science/pull/4007">Unsolved Science PR #4007 (HLTH-20149)</a></li>
-    <li>Project home: <a href="https://cmcalebm-blip.github.io/the-cure-project/">The Cure Project</a></li>
-    <li>Source repository: <a href="https://github.com/cmcalebm-blip/post-blockade-ige-recall-proposal">cmcalebm-blip/post-blockade-ige-recall-proposal</a></li>
-  </ul>
+    <h2>How the answer would be read</h2>
+    <p>Before any blockade contrast is interpreted, two washout checks must both pass at the prespecified decision time:</p>
+    <table>
+      <thead><tr><th>Occupancy (drug still on cells?)</th><th>Signaling (pSTAT6 recovered?)</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>Below detection</td><td>Recovered vs. sham</td><td class="verdict-pass">Pass — post-washout interpretation allowed</td></tr>
+        <tr><td>Below detection</td><td>Not recovered</td><td class="verdict-ind">Indeterminate</td></tr>
+        <tr><td>Detectable</td><td>Recovered</td><td class="verdict-ind">Indeterminate</td></tr>
+        <tr><td>Detectable</td><td>Not recovered</td><td class="verdict-no">Washout not demonstrated</td></tr>
+        <tr><td colspan="2">Either readout unevaluable</td><td class="verdict-ind">Indeterminate</td></tr>
+      </tbody>
+    </table>
+    <p class="small">These two checks establish <em>operational</em> washout only — not proof that zero drug remains. A three-point IL-4 screen (unstimulated, submaximal, maximal) is a screen, not a fitted EC50/Emax curve.</p>
+
+    <h2>The key numbers at a glance</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Phase 1 cohort rule</h3>
+        <p>Proceed with <strong>&ge;3 of 5</strong> or <strong>&ge;4 of 6</strong> donors passing both signal and recovery. <strong>3 of 6 means revise, not proceed.</strong> Below 50% means stop. Every enrolled donor counts in the denominator — including failures from too few cells or unresolved assay failures — and a single optimization cycle must be re-tested on a fresh cohort, never pooled to pass.</p>
+      </div>
+      <div class="card">
+        <h3>Phase 2 default endpoint</h3>
+        <p><strong>Post-washout output</strong>, not newly elicited recall: C minus D in the change in IgE concentration from second-window entry to endpoint, from a dedicated endpoint culture with no sampling in between. The restimulation-specific contrast is an optional design the host must select before enrollment.</p>
+      </div>
+      <div class="card">
+        <h3>Sensitivity check</h3>
+        <p>Projected concentration (ng/mL) = <code>N &times; q &times; t / (1,000 &times; V)</code>, where N = secreting cells, q = pg/cell/day, t = days, V = mL. Inputs must be measured or defensibly sourced. The assay&rsquo;s lowest reliable reading (LLOQ) is <strong>currently unmeasured</strong> — it must be determined empirically in culture matrix before donor results are interpreted. Readings below it are bounded, never zero or LLOQ/2.</p>
+      </div>
+      <div class="card">
+        <h3>Model allergen</h3>
+        <p>Phase 1 is anchored to one high-prevalence, reagent-rich model allergen — house dust mite Der p 1, birch pollen Bet v 1, or peanut Ara h 2. <strong>Ara h 2 is a candidate, not a default.</strong> Milk and egg remain the proof case for HLTH-20149 and need separate validation after any model-allergen result.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>What it does not claim.</strong> No cure, no clinical remission or tolerance, no permanent immune reprogramming, and no proof of which cells made the IgE. A result in blood cells does not establish elimination of tissue- or bone-marrow-resident plasma cells. Timing patterns in IgE are descriptive only, and IgG1/IgG4 results do not mirror the mouse IgG2c redirection.
+    </div>
+
+    <p><a class="btn" href="#proposal" data-goto="proposal">Read the full proposal</a>
+    <a class="btn secondary" href="#student" data-goto="student">See the student topic</a></p>
+    <p class="small">60-second version: the question, the Stage 0 ask, and the limits above are the whole pitch. Everything else on this page is there to dive into if it interests you.</p>
+  </section>
+
+  <!-- 2. FULL PROPOSAL -->
+  <section class="panel" id="proposal" role="tabpanel" aria-labelledby="tab-proposal" tabindex="0">
+    <h2>Full proposal — v5 (December 5, 2026)</h2>
+    <p>Faculty feasibility-review draft. The PDF below is the complete document; download it if the embedded viewer does not load in your browser.</p>
+    <p><a class="btn" href="proposal.pdf" download>Download proposal.pdf (v5)</a>
+    <a class="btn secondary" href="proposal.pdf" target="_blank" rel="noopener">Open in a new tab</a></p>
+    <object class="pdf-frame" data="proposal.pdf" type="application/pdf" aria-label="Full proposal PDF, version 5">
+      <iframe class="pdf-frame" src="proposal.pdf" title="Full proposal PDF, version 5"></iframe>
+      <p>Your browser cannot display the embedded PDF. <a href="proposal.pdf">Download proposal.pdf (v5)</a> to read it.</p>
+    </object>
+    <p class="small">Stable link — this file is updated in place whenever a new iteration is filed, so the URL never changes: <code>proposal.pdf</code></p>
+
+    <h3>What v5 changed</h3>
+    <ul>
+      <li>The ask is now a <strong>Stage 0 feasibility review</strong>, not Phase 1 approval.</li>
+      <li>Washout is a strict five-row <strong>decision matrix</strong> (see Overview) — only a pass permits a post-washout reading.</li>
+      <li><strong>Cohort rule refined:</strong> &ge;3 of 5 or &ge;4 of 6 to proceed; 3 of 6 means revise; below 50% means stop.</li>
+      <li><strong>Phase 2 default endpoint is post-washout output</strong> from a dedicated endpoint culture; the restimulation-specific contrast is an optional, host-selected design.</li>
+      <li>Below-LLOQ observations are <strong>bounded, never zero or LLOQ/2</strong>; a missing arm is reported with its reason, never fabricated as a pair.</li>
+      <li>The specimen budget is a <strong>two-layout worksheet</strong> (output-only vs. restimulation-specific) that the host fills in and signs; Phase 2 stays on hold until it closes.</li>
+    </ul>
+  </section>
+
+  <!-- 3. STUDENT TOPIC -->
+  <section class="panel" id="student" role="tabpanel" aria-labelledby="tab-student" tabindex="0">
+    <h2>Student topic proposal — biochemistry class paper</h2>
+    <p class="small">By the student (Sam) for his biochemistry course. This is a separate document from the faculty proposal above.</p>
+
+    <div class="callout">
+      <strong>A literature-based class paper — not a lab project.</strong>
+      The deliverable is a paper with a pathway figure and a conceptual assay design. It does <strong>not</strong> propose recruiting donors, collecting blood, administering a drug, or running human-cell experiments.
+    </div>
+
+    <h3>The research question</h3>
+    <p>After temporary blockade of IL-4 receptor alpha (IL-4R&alpha;) and recovery of a receptor signaling readout, could adult human immune-cell cultures still show a difference in allergen-specific IgE accumulation compared with sham-treated cultures?</p>
+
+    <h3>Biochemical focus</h3>
+    <p>The paper centers on the chain <strong>IL-4R&alpha; signaling &rarr; STAT6 phosphorylation (pSTAT6) &rarr; allergen-specific IgE accumulation</strong> — and on keeping those readouts distinct:</p>
+    <ul>
+      <li><strong>pSTAT6</strong> reflects a proximal signaling response at the time it is measured.</li>
+      <li><strong>Extracellular IgE</strong> reflects net accumulation over a defined period.</li>
+      <li>Recovery of pSTAT6 <strong>does not prove all inhibitor is gone</strong>.</li>
+      <li>A change in IgE <strong>does not identify which cells made it</strong>.</li>
+    </ul>
+
+    <h3>What he would do for class</h3>
+    <ol>
+      <li>Review the primary papers and diagram where receptor blockade, signaling recovery, and IgE measurement fit in the proposed comparison.</li>
+      <li>Compare what the published mouse and human results actually establish — distinguishing human memory B-cell phenotype observations from evidence of sustained antibody fate changes in mice.</li>
+      <li>Design a hypothetical transient-blockade vs. sham comparison, explaining why both an occupancy check and a functional signaling check matter, and why the IgE assay needs a suitable calibrator and a validated lower limit of quantification.</li>
+      <li>Draw a figure with hypothetical outcomes, labeled as hypothetical: what a persistent IgE difference could mean if both washout checks pass, and why it would be hard to interpret if either fails.</li>
+    </ol>
+
+    <h3>What it would and would not show</h3>
+    <p>The default comparison addresses post-washout IgE output. Adding a time-matched no-restimulation comparison for each treatment condition would ask whether the difference is specifically associated with restimulation. Even then, it would not establish the source of the IgE, permanent immune reprogramming, or clinical tolerance.</p>
+
+    <h3>Feedback he would like from his professor</h3>
+    <p>Is this question narrow enough for the assignment? If it needs a tighter biochemical focus, he would center the paper on how pSTAT6 recovery informs the interpretation of later IgE measurements and keep the culture design to one figure.</p>
+
+    <p><a class="btn" href="student-topic-proposal.pdf" download>Download student-topic-proposal.pdf</a>
+    <a class="btn secondary" href="student-topic-proposal.pdf" target="_blank" rel="noopener">Open in a new tab</a></p>
+    <object class="pdf-frame" data="student-topic-proposal.pdf" type="application/pdf" aria-label="Student topic proposal PDF">
+      <iframe class="pdf-frame" src="student-topic-proposal.pdf" title="Student topic proposal PDF"></iframe>
+      <p>Your browser cannot display the embedded PDF. <a href="student-topic-proposal.pdf">Download student-topic-proposal.pdf</a> to read it.</p>
+    </object>
+  </section>
+
+  <!-- 4. SOURCES -->
+  <section class="panel" id="sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
+    <h2>Sources</h2>
+    <p>Three verified references. They motivate the study and the reagent search — <strong>they do not validate the proposed assay or its numerical gates.</strong></p>
+
+    <div class="card">
+      <h3>R1 — Koenig et al., <em>Science Translational Medicine</em> (2024)</h3>
+      <p>Type 2-polarized memory B cells hold allergen-specific IgE memory. DOI: <a href="https://doi.org/10.1126/scitranslmed.adi0944">10.1126/scitranslmed.adi0944</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38324637/">38324637</a></p>
+      <p><strong>Supports:</strong> type-2-polarized memory B cells (MBC2) are associated with allergen-specific IgE memory — the biological premise of the proposal.</p>
+      <p><strong>Does not support:</strong> the proposed assay itself, or any claim about post-blockade durability.</p>
+    </div>
+
+    <div class="card">
+      <h3>R2 — Bruton et al., <em>Science Immunology</em> (2026)</h3>
+      <p>Pathogenic IgE-fated memory B cell responses retain functional plasticity. DOI: <a href="https://doi.org/10.1126/sciimmunol.ady2268">10.1126/sciimmunol.ady2268</a> &middot; PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41481696/">41481696</a></p>
+      <p><strong>Supports:</strong> blocking IL-4/IL-13 signaling during allergen recall diminishes the type-2 memory B-cell phenotype in mice and humans.</p>
+      <p><strong>Does not support:</strong> durable fate diversion in humans — sustained IFN-&gamma;-dependent IgG2c redirection was demonstrated in mice only. The human post-washout question is still untested.</p>
+    </div>
+
+    <div class="card">
+      <h3>R3 — Unique allergen-specific human IgE monoclonal antibodies derived from allergic patients, <em>Frontiers in Allergy</em> (2023)</h3>
+      <p>DOI: <a href="https://doi.org/10.3389/falgy.2023.1270326">10.3389/falgy.2023.1270326</a></p>
+      <p><strong>Supports:</strong> human allergen-specific IgE reagents exist, and a feeder-based derivation workflow has been reported — relevant to the calibrator search.</p>
+      <p><strong>Does not support:</strong> validation of this post-washout assay, or of any of its numerical gates.</p>
+    </div>
+
+    <p class="small">Evidence status, as stated in the proposal: the publication records and accessible source text for R1–R3 were checked for this revision. This was not a systematic novelty review, and the host must review full primary methods and current literature before making a novelty claim. Unverified abbreviated references from earlier drafts were not carried forward as established support.</p>
+  </section>
+
+  <!-- 5. PROGRESS -->
+  <section class="panel" id="progress" role="tabpanel" aria-labelledby="tab-progress" tabindex="0">
+    <h2>Progress — how this proposal got here</h2>
+    <p>An honest revision trail. Each step superseded the wording before it; earlier versions are preserved in the repository history and in PR #4007.</p>
+    <ol class="timeline">
+      <li><strong>Preliminary proposal — PR Rev 26</strong>Phase 1 anchored to milk (Bos d 8/9) or egg (Gal d 1), with the Bruton 2021/2026 benchmark and an 8-day recall anchor.</li>
+      <li><strong>v3 — generalizable model-allergen plan — PR Rev 27</strong>Phase 1 re-anchored to a single high-prevalence model allergen (Der p 1, Bet v 1, or Ara h 2) across IgE-mediated allergic diseases. Added kinetic slope forensics, paired sIgG1/sIgG4, and a Tier 3 &ldquo;hysteresis split.&rdquo;</li>
+      <li><strong>v4 — bounded feasibility, Gates A&ndash;C — PR Rev 28</strong>Kinetics downgraded to descriptive only; Tier 3 de-overclaimed to an unresolved-mechanism branch; IgG1/IgG4 decoupled from mouse IgG2c; feeder reclassified as a separate assay variant; a concurrent no-restimulation control added.</li>
+      <li class="skipped"><strong>Revised v4 — superseded before filing, never filed</strong>Added a sensitivity worksheet and illustrative cell arithmetic. Replaced by v5 before it was filed as a revision.</li>
+      <li class="current"><strong>v5 — current — PR Rev 29</strong>Stage 0 decision requested; five-row washout decision matrix; refined cohort rule (&ge;3 of 5 or &ge;4 of 6 to proceed; 3 of 6 = revise); Phase 2 default endpoint is post-washout output from a dedicated endpoint culture. Protocol now Rev 9.</li>
+    </ol>
+    <p class="small">Only what is known is stated above. No dates or details beyond the revision record have been added.</p>
+  </section>
+
+  <!-- 6. LINKS -->
+  <section class="panel" id="links" role="tabpanel" aria-labelledby="tab-links" tabindex="0">
+    <h2>Links</h2>
+    <ul>
+      <li><strong>Full proposal (PDF, stable link):</strong> <a href="proposal.pdf">proposal.pdf</a> — always the latest iteration.</li>
+      <li><strong>Student topic proposal (PDF):</strong> <a href="student-topic-proposal.pdf">student-topic-proposal.pdf</a> — biochemistry class paper, literature-based.</li>
+      <li><strong>Full project record:</strong> <a href="https://github.com/Okidoki9903/unsolved-science/pull/4007">Unsolved Science PR #4007 (HLTH-20149)</a></li>
+      <li><strong>Project home:</strong> <a href="https://cmcalebm-blip.github.io/the-cure-project/">The Cure Project</a></li>
+      <li><strong>Source repository:</strong> <a href="https://github.com/cmcalebm-blip/post-blockade-ige-recall-proposal">cmcalebm-blip/post-blockade-ige-recall-proposal</a></li>
+    </ul>
+    <p class="small">Author: cmcalebm-blip. This page always shows the latest iteration — whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch, and the URLs do not change.</p>
+  </section>
 
   <footer>
-    <p>This page always shows the latest iteration. Whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch — the URLs do not change. v5 (2026-12-05) replaces v4; the earlier versions are preserved in the repository history and in PR #4007. (The revised-v4 draft was superseded by v5 before filing and was never published.)</p>
+    <p>This page always shows the latest iteration. Whenever the proposal is revised, <code>proposal.pdf</code> and this page are updated in place on the <code>main</code> branch — the URLs do not change. v5 (2026-12-05) is current; earlier versions are preserved in the repository history and in PR #4007. (The revised-v4 draft was superseded by v5 before filing and was never published.)</p>
   </footer>
 </main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = {};
+  tabs.forEach(function (t) { panels[t.dataset.tab] = document.getElementById(t.dataset.tab); });
+
+  function show(id, focusTab) {
+    if (!panels[id]) id = 'overview';
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) t.focus();
+    });
+    Object.keys(panels).forEach(function (k) {
+      panels[k].classList.toggle('active', k === id);
+    });
+    if (window.location.hash !== '#' + id) {
+      history.replaceState(null, '', '#' + id);
+    }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { show(tab.dataset.tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); show(next.dataset.tab, true); }
+    });
+  });
+
+  // In-page links that jump to a tab (e.g. the Overview buttons)
+  document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      show(a.dataset.goto, false);
+      document.getElementById(a.dataset.goto).focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  function fromHash() {
+    var id = (window.location.hash || '#overview').slice(1);
+    show(panels[id] ? id : 'overview', false);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>

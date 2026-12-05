@@ -34,8 +34,9 @@ An older human study found IL-4 plus anti-CD40 raised total IgE markedly while a
 
 ## Files
 
-- `proposal.pdf` — the full proposal as a PDF (this is the stable file; it is updated in place whenever a new iteration is filed, so the link to it never changes). Currently v5 (2026-12-05), replacing v4.
-- `index.html` — the web page for this proposal, served by GitHub Pages.
+- `proposal.pdf` — the full faculty proposal as a PDF (this is the stable file; it is updated in place whenever a new iteration is filed, so the link to it never changes). Currently v5 (2026-12-05), replacing v4.
+- `student-topic-proposal.pdf` — the biochemistry student topic proposal (literature-based class paper by the student; no donor recruitment, blood collection, drug administration, or human-cell experiments).
+- `index.html` — the web page for this proposal, served by GitHub Pages. A single page with a sticky tab nav: **Overview** (the 60-second question, Stage 0 ask, and limits), **Full Proposal** (embedded v5 PDF viewer + download), **Student Topic** (the class proposal, summarized, with its own embedded PDF), **Sources** (R1–R3 with links and what each supports / does not support), **Progress** (revision timeline through Rev 29), and **Links** (PR #4007, The Cure Project, source repo). Vanilla HTML/CSS/JS only, no external dependencies; tabs are keyboard-navigable and deep-linkable (`#overview`, `#proposal`, `#student`, `#sources`, `#progress`, `#links`); print-friendly.
 
 ## Links
 
